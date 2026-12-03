@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EDUcore × CSGA: The Thread</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Montserrat:wght@600;700&family=Proza+Libre:wght@400;500&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: two acts. A plain, polite slide deck, then a quiet, crafted textile world: patient, tactile, a little magical.
+   IDEA: a loose golden thread on slide 3; pull it and the slide unravels into a spiral of thread and a sewing workshop in space.
+   PICTURE: full-bleed 3D canvas: spools for each standard, a giant needle wound with a CEDS/CTDL double helix, embroidery hoops, a spiral genome rosette.
+   COLOUR and TYPE: indigo-dyed cloth ground; madder red, saffron, cream, sky and rose threads; Fraunces titles, Figtree body, Plex Mono labels.
+   LAYOUT: canvas fills the screen; tape-measure chapter rail left, stitched narration card bottom, fabric-swatch detail card right; stacks on phones. */
+:root{color-scheme:dark;--ind:#0b1030;--cr:#f3e8cf;--sf:#f2c14e;--rd:#e0453a;--sk:#7fc8ff;--ro:#ff7aa8;--ink:#f6ecd6;--dk:#1b1f3b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#05071a;overflow:hidden;color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#flash{position:fixed;inset:0;background:radial-gradient(circle at 50% 42%,#fff8e4 0,#f2d79a 28%,rgba(242,193,78,0) 70%);opacity:0;pointer-events:none;z-index:6}
+
+/* ---------- Act I: the deck ---------- */
+#deck{position:fixed;inset:0;background:#0b0b0b;z-index:5;cursor:pointer}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:#fff;color:#121418;overflow:hidden;box-shadow:0 10px 60px rgba(0,0,0,.6)}
+.slide{position:absolute;inset:0;padding:96px 120px;display:none}
+.slide.on{display:block}
+.kick{font:600 22px/1.2 "Roboto Mono",monospace;color:#c43825;letter-spacing:.08em;text-transform:uppercase}
+.slide h1{font:700 76px/1.08 Montserrat,Arial,sans-serif;margin:28px 0 30px;white-space:nowrap;letter-spacing:-.01em}
+.slide h2{font:700 56px/1.1 Montserrat,Arial,sans-serif;margin:20px 0 44px;white-space:nowrap}
+.note.top{margin:-14px 0 40px}
+.slide p.sub{font:400 34px/1.4 "Proza Libre",Georgia,serif;color:#5f5e5f;max-width:1100px;margin:0}
+.slide ul{margin:0;padding:0 0 0 1.1em;font:400 33px/1.55 "Proza Libre",Georgia,serif;color:#333;max-width:1260px}
+.slide li{margin:0 0 14px}
+.slide li::marker{color:#c43825}
+.foot{position:absolute;left:120px;right:120px;bottom:52px;display:flex;justify-content:space-between;font:500 20px "Roboto Mono",monospace;color:#5f5e5f;border-top:2px solid #e6e2dd;padding-top:18px}
+.slide.s1.on{display:flex;flex-direction:column;justify-content:center}
+.s1 .rule{width:180px;height:8px;background:#c43825;margin-top:48px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:20px}
+.pill{height:330px;background:#f4f1ed;border-top:8px solid #c43825;padding:34px 34px;position:relative}
+.pill b{display:block;font:600 22px "Roboto Mono",monospace;color:#c43825;margin-bottom:14px}
+.pill h3{font:700 36px/1.15 Montserrat,Arial,sans-serif;margin:0 0 16px}
+.pill p{font:400 25px/1.45 "Proza Libre",Georgia,serif;color:#444;margin:0}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:-14px}
+.steps4 div{border-top:4px solid #121418;padding-top:14px}
+.steps4 h3{font:700 30px/1.15 Montserrat,Arial,sans-serif;margin:0 0 8px}
+.steps4 p{font:400 21px/1.4 "Proza Libre",Georgia,serif;color:#444;margin:0}
+.steps4 .last{border-color:#c43825}.steps4 .last h3{color:#c43825}
+.dme{display:block;margin:26px auto 0;width:873px;height:300px;background:#f4f1ed}
+.dme rect.b{fill:#fbfaf7;stroke:#c9c4bb;stroke-width:1.5}
+.dme text{font:500 16px "Proza Libre",Georgia,serif;fill:#262626;text-anchor:middle}
+.dme path.a{fill:none;stroke:#8d8a84;stroke-width:1.6}
+.slide.s4{padding-top:70px}.slide.s4 h2{font-size:47px;margin-bottom:46px}
+.slide.s3{padding-top:80px}.s3 h2{font-size:50px;margin-bottom:38px}.s3 .pillars{gap:40px;margin-top:0}
+.s3 .pill{height:500px;padding:36px 36px 30px;display:flex;flex-direction:column}
+.s3 .pill b{font-size:26px}
+.s3 .pill h3{font-size:36px;line-height:1.12;margin:0 0 18px}
+.s3 .pill p{font-size:28px;line-height:1.4;color:#333}
+.s3 .pill p strong{font-weight:500;color:#c43825}
+.s3 .nums{display:flex;flex-direction:column;gap:6px}
+.s3 .nums em{font:700 40px/1.1 Montserrat,Arial,sans-serif;font-style:normal;color:#121418;margin-right:10px}
+.s3 .tagl{margin-top:auto;font:500 20px "Roboto Mono",monospace;color:#6b6763;border-top:2px solid #e2ddd6;padding-top:14px}
+.d2 .split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;margin-top:10px}
+.d2 blockquote{margin:0;padding:6px 0 6px 34px;border-left:8px solid #c43825;font:400 34px/1.45 "Proza Libre",Georgia,serif;color:#333}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:40px}
+.chips span{font:600 26px/1 "Roboto Mono",monospace;padding:14px 20px;background:#f4f1ed;border-radius:8px;color:#121418}
+.big{font:700 38px/1.25 Montserrat,Arial,sans-serif;margin:0;color:#121418}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:6px}
+.three div,.two div{background:#f4f1ed;border-top:8px solid #c43825;padding:34px 34px 38px}
+.three b,.two b{display:block;font:700 38px/1.15 Montserrat,Arial,sans-serif;margin-bottom:16px}
+.three p,.two p{font:400 29px/1.45 "Proza Libre",Georgia,serif;color:#333;margin:0}
+.note{font:500 24px/1.4 "Roboto Mono",monospace;color:#6b6763;margin:44px 0 0;max-width:1300px}
+.hw{display:block;width:1360px;height:440px;margin-top:-6px}
+.demo{margin:10px 0 0;padding:0;list-style:none;counter-reset:d;font:400 34px/1.4 "Proza Libre",Georgia,serif;color:#333}
+.demo li{counter-increment:d;display:flex;gap:28px;align-items:baseline;margin:0 0 30px}
+.demo li::before{content:counter(d);flex:none;width:62px;height:62px;border-radius:50%;background:#c43825;color:#fff;display:grid;place-items:center;font:700 30px Montserrat,Arial,sans-serif;transform:translateY(8px)}
+.demo b{font:700 34px Montserrat,Arial,sans-serif;color:#121418;margin-right:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:10px}
+.two b{font-size:52px}
+.two p{font-size:34px}
+.byline{margin:44px 0 0;font:400 28px/1.45 "Proza Libre",Georgia,serif;color:#5f5e5f}
+.byline b{font:700 30px Montserrat,Arial,sans-serif;color:#121418}
+.signup{display:grid;grid-template-columns:auto 1fr;gap:70px;align-items:center;margin-top:20px}
+.url{display:inline-block;font:700 64px/1 Montserrat,Arial,sans-serif;color:#fff;background:#c43825;padding:38px 46px;border-radius:14px;text-decoration:none}
+.signup .demo{font-size:31px}
+.slide.d6,.slide.d7{padding-top:52px}
+.d7 h2{margin:12px 0 18px}
+.d6 h2{font-size:46px;margin:12px 0 18px}
+.hubwrap{width:1180px;height:664px}
+.hubfig{display:block;width:1180px;height:664px}
+.hubcap{position:absolute;left:120px;bottom:28px;margin:0;font:500 20px "Roboto Mono",monospace;color:#6b6763}
+#thread{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visible;pointer-events:none}
+#tHit{pointer-events:stroke;cursor:grab}
+#tHit.grab{cursor:grabbing}
+#deckHint{position:absolute;right:18px;bottom:14px;font:500 13px "Roboto Mono",monospace;color:#555;opacity:0;transition:opacity 1s}
+#deck:hover #deckHint{opacity:.7}
+
+/* ---------- Act II: the workshop ---------- */
+#hud{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity 1.4s}
+#hud.on{opacity:1}
+#hud.hide>*:not(#ctl){opacity:0;transition:opacity .5s}
+#hud button,#hud a,#hud nav,#hud aside{pointer-events:auto}
+#tag{position:absolute;top:18px;left:18px;background:var(--cr);color:var(--dk);padding:9px 18px 9px 16px;font:600 15px/1 "IBM Plex Mono",monospace;outline:1.5px dashed #a07d4a;outline-offset:-5px;transform:rotate(-1.2deg);box-shadow:0 6px 18px rgba(0,0,0,.45);white-space:nowrap}
+#tag i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rd);margin-right:9px;vertical-align:0;box-shadow:0 0 0 2px #fff6}
+#rail{position:absolute;left:18px;top:74px;bottom:96px;width:184px;display:flex;flex-direction:column;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
+#rail button{flex:1 1 0;max-height:78px;min-height:34px;border:0;border-bottom:1px solid rgba(60,40,5,.35);text-align:left;cursor:pointer;color:#2a1d05;
+ background:repeating-linear-gradient(to bottom,rgba(42,29,5,.75) 0 1px,transparent 1px 6px) 0 0/10px 100% no-repeat,repeating-linear-gradient(to bottom,rgba(42,29,5,.75) 0 1.5px,transparent 1.5px 30px) 0 0/18px 100% no-repeat,#f2c14e;
+ padding:6px 12px 6px 28px;display:flex;align-items:center;gap:10px;font:600 15px/1.15 Figtree,sans-serif;position:relative;transition:background-color .25s}
+#rail button:first-child{border-radius:6px 6px 0 0}#rail button:last-child{border-radius:0 0 6px 6px;border-bottom:0}
+#rail button b{font:600 22px/1 "IBM Plex Mono",monospace;min-width:1.2em}
+#rail button:hover{background-color:#f7d06e}
+#rail button.on{background-color:#fff1c4}
+#rail button.on::after{content:"";position:absolute;right:-12px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9b8f,#e0453a 55%,#8e1d16);box-shadow:0 3px 6px rgba(0,0,0,.5)}
+#rail button.on::before{content:"";position:absolute;right:-2px;top:50%;width:26px;height:2px;background:linear-gradient(90deg,#c9d1dd,#6b7381);transform:translateY(-1px) rotate(-18deg);transform-origin:right}
+#narr{position:absolute;left:226px;bottom:26px;width:min(760px,calc(100vw - 580px));min-width:440px;background:rgba(9,12,34,.84);border-radius:8px;outline:1.5px dashed rgba(246,236,214,.45);outline-offset:-9px;padding:22px 30px 24px;box-shadow:0 18px 40px rgba(0,0,0,.45);backdrop-filter:blur(3px)}
+#narr.in{animation:nin .8s ease both}
+@keyframes nin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#nCode{font:500 13px "IBM Plex Mono",monospace;color:var(--sf)}
+#nTitle{font:600 clamp(26px,2.6vw,40px)/1.08 Fraunces,Georgia,serif;color:var(--ink);margin:6px 0 10px;text-wrap:balance}
+#nBody p{margin:0;font-size:clamp(16px,1.35vw,20px);line-height:1.5;max-width:66ch;color:#e6dcc6}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.steps span{font:600 14px/1 Figtree,sans-serif;padding:8px 13px;border:1.5px dashed rgba(246,236,214,.35);color:#bdb3a0;border-radius:16px}
+.steps span.done{border-style:solid;border-color:#ff7aa8;color:#ffc2d6}
+.steps span.on{background:var(--sf);border:1.5px solid var(--sf);color:#1b1205}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cta a{font:600 15px/1 Figtree,sans-serif;color:var(--dk);background:var(--cr);padding:12px 16px;border-radius:22px;text-decoration:none;outline:1.5px dashed #a07d4a;outline-offset:-4px}
+.cta a:nth-child(2){background:var(--sf)}.cta a:nth-child(3){background:#ffc2d6}
+.cta a:focus-visible,#hud button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#ctl{position:absolute;right:18px;bottom:26px;display:flex;gap:8px;pointer-events:auto}
+#ctl button{height:44px;border:0;background:var(--c,var(--cr));color:var(--dk);font:600 15px/1 Figtree,sans-serif;padding:0 18px;border-radius:22px;cursor:pointer;outline:1.5px dashed rgba(27,31,59,.35);outline-offset:-5px;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+#ctl button:hover{filter:brightness(1.08)}
+#info,#log{position:absolute;right:18px;top:18px;width:min(380px,calc(100vw - 36px));background:#f3ead6;color:var(--dk);border-top:10px solid var(--hc,var(--sk));border-radius:4px;padding:0 0 18px;box-shadow:0 18px 40px rgba(0,0,0,.5);transform:translateY(-14px) rotate(.6deg);opacity:0;pointer-events:none;transition:.45s}
+#info.on,#log.on{transform:rotate(.6deg);opacity:1;pointer-events:auto}
+#info::after,#log::after{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(27,31,59,.25);border-radius:2px;pointer-events:none}
+#info header,#log header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:16px 18px 0;font:600 26px/1.1 Fraunces,Georgia,serif}
+#info header button{position:relative;z-index:1;border:0;background:var(--dk);color:var(--cr);font:600 13px Figtree,sans-serif;padding:7px 12px;border-radius:14px;cursor:pointer;min-height:30px}
+#info .sub{padding:4px 18px 0;color:#6a5a3c;font:500 13px "IBM Plex Mono",monospace}
+#info p{margin:10px 18px 10px;font-size:16px}
+#info dl{margin:0 18px;display:grid;grid-template-columns:7.2em 1fr;gap:6px 12px;font-size:14.5px}
+#info dt{color:#7a6a4c;font:500 12.5px/1.4 "IBM Plex Mono",monospace}
+#info dd{margin:0}
+#log{--hc:var(--uc,var(--sf));width:min(470px,calc(100vw - 36px));max-height:calc(100vh - 110px);overflow:auto;overscroll-behavior:contain}
+#hud.ucon #narr{width:min(760px,calc(100vw - 740px))}
+#hud.ucon #hint{display:none}
+.try{position:relative;z-index:1;margin:12px 16px 0;border-radius:6px;overflow:hidden;background:#1b1f3b;box-shadow:inset 0 0 0 1.5px rgba(243,232,207,.12)}
+.tryh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px 8px 12px;background:#262b52;color:#f2c14e;font:600 12px "IBM Plex Mono",monospace}
+.tryh button{border:0;border-radius:12px;background:var(--uc,#f2c14e);color:#1b1205;font:600 12px Figtree,sans-serif;padding:6px 11px;cursor:pointer;min-height:28px;white-space:nowrap}
+.snip{margin:0;padding:10px 12px 12px;max-height:230px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:500 12px/1.5 "IBM Plex Mono",monospace;color:#f3e8cf}
+.try.whole .snip{max-height:320px}
+.try.js{background:#0f1430}.try.js .tryh{background:#1d2556;color:#9fd0ff}
+.snip i{font-style:normal}.snip .k{color:#9fd0ff}.snip .s{color:#ffd58a}.snip .n{color:#ff9fbf}
+
+.tnote{position:relative;z-index:1;margin:8px 18px 0;font:500 11.5px "IBM Plex Mono",monospace;color:#7a6a4c}
+.tabs{position:relative;z-index:1;display:flex;gap:6px;padding:14px 16px 0;flex-wrap:wrap}
+.tabs button{border:1.5px dashed rgba(27,31,59,.35);background:transparent;color:var(--dk);font:600 13.5px/1 Figtree,sans-serif;padding:9px 12px;border-radius:16px;cursor:pointer;min-height:34px}
+.tabs button.on{background:var(--dk);color:var(--cr);border-style:solid;border-color:var(--dk)}
+.story{margin:12px 18px 4px;font:400 15.5px/1.45 Figtree,sans-serif}
+.story b{font:600 12px "IBM Plex Mono",monospace;color:#7a6a4c;display:inline-block;min-width:4.6em}
+.ucs{list-style:none;margin:8px 0 0;padding:0 16px;counter-reset:st}
+.ucs li{position:relative;z-index:1;counter-increment:st;display:flex;gap:10px;align-items:flex-start;padding:5px 8px;border-radius:6px;cursor:pointer;font:500 15px/1.3 Figtree,sans-serif;color:#6a6356}
+.ucs li::before{content:counter(st);flex:none;width:24px;height:24px;border-radius:50%;border:1.5px dashed #a59a85;display:grid;place-items:center;font:600 12px "IBM Plex Mono",monospace}
+.ucs li.done{color:var(--dk)}.ucs li.done::before{border-style:solid;border-color:var(--dk)}
+.ucs li:hover{background:rgba(27,31,59,.06)}
+.ucs li.on{background:var(--uc);color:#1b1205;font-weight:600}.ucs li.on::before{background:var(--dk);color:var(--cr);border-color:var(--dk)}
+.xr{position:relative;z-index:1;margin:12px 18px 0;padding:12px 12px 10px;background:#fffaf0;border:1.5px solid rgba(27,31,59,.15);border-radius:6px;font-size:14px}
+.xh{font:600 12px "IBM Plex Mono",monospace;color:#7a6a4c;margin-bottom:8px}
+.ap{display:grid;grid-template-columns:5.6em 1fr 2em;gap:8px;align-items:center;margin:6px 0}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#eee6d6}
+.bar i{display:block}.bar .ex{background:#3fa36b}.bar .me{background:#9bd36a}.bar .apr{background:#f2c14e}.bar .gp{background:#e0453a}
+.ap b{font:600 13px "IBM Plex Mono",monospace;text-align:right}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font:500 11.5px "IBM Plex Mono",monospace;color:#6a5a3c}
+.lg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;background:var(--k)}
+.xr ul{margin:0;padding-left:1.1em}.xr li{margin:3px 0}.xr s{color:#8a8070}
+.choose{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.choose button{text-align:left;border:0;border-radius:8px;padding:14px 14px 12px;background:var(--cr);color:var(--dk);cursor:pointer;font:400 14px/1.35 Figtree,sans-serif;outline:1.5px dashed rgba(27,31,59,.3);outline-offset:-5px;box-shadow:0 6px 14px rgba(0,0,0,.35);border-top:8px solid var(--k)}
+.choose button b{display:block;font:600 19px/1.15 Fraunces,Georgia,serif;margin-bottom:5px}
+.choose button small{display:block;margin-top:6px;font:500 11.5px "IBM Plex Mono",monospace;color:#7a6a4c}
+.choose button:hover{transform:translateY(-2px)}
+@media (max-width:700px){.choose{grid-template-columns:1fr}}
+
+#log .note{padding:2px 18px 0;font:500 12.5px "IBM Plex Mono",monospace;color:#7a6a4c}
+#hint{position:absolute;right:18px;bottom:82px;max-width:300px;text-align:right;font:500 12.5px "IBM Plex Mono",monospace;color:#a7a0bf}
+@media (max-width:900px){
+ #hud.ucon #narr{width:auto}
+ #rail,#hint{display:none}
+ #tag{font-size:13px;top:12px;left:12px}
+ #narr{left:10px;right:10px;width:auto;min-width:0;bottom:66px;padding:16px 18px}
+ #ctl{left:10px;right:10px;bottom:12px}
+ #ctl button{flex:1;padding:0 8px;font-size:14px}
+ #info,#log{top:52px;right:10px}
+}
+@media (prefers-reduced-motion:reduce){#narr.in{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="flash"></div>
+
+<div id="deck" role="region" aria-label="Opening slides">
+ <div id="stage">
+  <section class="slide s1 on">
+   <div class="kick">Connected Pathways: Knowledge Graph Demo Day</div>
+   <h1>Understanding EDUcore</h1>
+   <p class="sub">Building the connective tissue for education’s AI-ready future, and what it means for CSGA</p>
+   <div class="rule"></div>
+   <p class="byline"><b>Brandon Dorman, AEM</b><br>EDUcore Solution Lead</p>
+   <div class="foot"><span>EDUCORE · DEMO DAY</span><span>01 / 07</span></div>
+  </section>
+  <section class="slide d2">
+   <div class="kick">The problem</div>
+   <h2>There are standards. They just don’t connect.</h2>
+   <div class="split">
+    <blockquote>Imagine three map apps giving directions in different units, with different road names, for the same street. Each works on its own. None can be combined.</blockquote>
+    <div><div class="chips"><span>CEDS</span><span>Ed-Fi</span><span>CTDL</span><span>PESC</span><span>1EdTech CLR</span><span>CASE</span><span>HR Open</span><span>W3C VC</span></div>
+    <p class="big">EDUcore isn’t another map. It’s the street grid they all reference.</p></div>
+   </div>
+   <div class="foot"><span>EDUCORE · DEMO DAY</span><span>02 / 07</span></div>
+  </section>
+  <section class="slide d3">
+   <div class="kick">What EDUcore is</div>
+   <h2>A shared dictionary and translation service</h2>
+   <p class="note top">EDUcore matches metadata: the fields, classes and codes each standard uses to describe data. Not a database, not a platform, never personal records.</p>
+   <div class="three">
+    <div><b>Reference library</b><p>Look up what a field, class or code means in every standard.</p></div>
+    <div><b>Semantic backbone</b><p>Brings each standard’s own source of truth into line, so the same idea means the same thing everywhere.</p></div>
+    <div><b>Translation layer</b><p>Metadata mappings between standards, maintained once, so no one rebuilds every integration.</p></div>
+   </div>
+   <div class="foot"><span>EDUCORE · DEMO DAY</span><span>03 / 07</span></div>
+  </section>
+  <section class="slide d5">
+   <div class="kick">Live demo</div>
+   <h2>EDUcore, live in Claude</h2>
+   <ol class="demo">
+    <li><span><b>Look it up.</b> What does the “competency” element mean in CASE, CTDL and CEDS?</span></li>
+    <li><span><b>Map it.</b> See how one standard’s field lines up with another, with a confidence score.</span></li>
+    <li><span><b>Trace it.</b> Follow one skill statement across standards to the shared hub.</span></li>
+   </ol>
+   <p class="note">Through the EDUcore MCP server · try it yourself: educore.dev/explore/access-guide</p>
+   <div class="foot"><span>EDUCORE · DEMO DAY</span><span>04 / 07</span></div>
+  </section>
+  <section class="slide d6">
+   <div class="kick">What CSGA and EDUcore do</div>
+   <h2>Every standard lands on one shared meaning</h2>
+   <div class="hubwrap"><svg class="hubfig" viewBox="0 0 1280 720" role="img" aria-label="The HubReference diagram: three standards, one meaning card, two peer hubs. Ed-Fi BirthDate, LIF birthDate and OneRoster birthDate all map to one CEDS meaning card, Birthdate; CTDL is a peer hub.">
+<defs>
+ <marker id="hg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#2e7d4f"/></marker>
+ <marker id="hd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#5b8f9a"/></marker>
+</defs>
+<style>
+ .t{font-family:Montserrat,Arial,sans-serif;font-weight:700;fill:#121418}
+ .b{font-family:"Proza Libre",Georgia,serif;fill:#333}
+ .m{font-family:"Roboto Mono",monospace;fill:#6b6763}
+</style>
+<text x="20" y="26" class="m" font-size="15" font-weight="600" letter-spacing="1.5">STANDARDS, LOADED AS PUBLISHED</text>
+<!-- three standards -->
+<g>
+ <rect x="20" y="44" width="380" height="176" rx="12" fill="#fff" stroke="#c9c4bb" stroke-width="1.5"/>
+ <text x="40" y="78" class="t" font-size="24">Ed-Fi 5.2.0</text>
+ <text x="40" y="102" class="m" font-size="14">DmeStandardRoot + fact sheet</text>
+ <text x="40" y="132" class="b" font-size="17">Staff (DmeClass)</text>
+ <rect x="40" y="150" width="300" height="48" rx="24" fill="#eef6ea" stroke="#2e7d4f" stroke-width="2"/>
+ <text x="62" y="181" class="t" font-size="19">BirthDate</text><text x="168" y="181" class="m" font-size="14">(DmeProperty)</text>
+
+ <rect x="20" y="240" width="380" height="176" rx="12" fill="#fff" stroke="#c9c4bb" stroke-width="1.5"/>
+ <text x="40" y="274" class="t" font-size="24">LIF 2.0</text>
+ <text x="40" y="298" class="m" font-size="14">DmeStandardRoot + fact sheet</text>
+ <text x="40" y="328" class="b" font-size="17">Person (DmeClass)</text>
+ <rect x="40" y="346" width="300" height="48" rx="24" fill="#eef6ea" stroke="#2e7d4f" stroke-width="2"/>
+ <text x="62" y="377" class="t" font-size="19">birthDate</text><text x="166" y="377" class="m" font-size="14">(DmeProperty)</text>
+
+ <rect x="20" y="436" width="380" height="150" rx="12" fill="#fff" stroke="#c9c4bb" stroke-width="1.5"/>
+ <text x="40" y="470" class="t" font-size="24">OneRoster 1.2</text>
+ <text x="40" y="494" class="m" font-size="14">Rostering › Demographics</text>
+ <rect x="40" y="516" width="300" height="48" rx="24" fill="#eef6ea" stroke="#2e7d4f" stroke-width="2"/>
+ <text x="62" y="547" class="t" font-size="19">birthDate</text><text x="166" y="547" class="m" font-size="14">(DmeProperty)</text>
+
+ <text x="20" y="626" class="t" font-size="20">+ 15 more standards</text>
+ <text x="20" y="652" class="b" font-size="16">83 elements in 18 standards land on this one card</text>
+</g>
+<!-- arrows -->
+<g fill="none" stroke="#2e7d4f" stroke-width="3" marker-end="url(#hg)">
+ <path d="M340 174 C 430 174, 420 300, 510 300"/>
+ <path d="M340 370 C 430 370, 430 330, 510 330"/>
+ <path d="M340 540 C 440 540, 440 360, 510 358"/>
+</g>
+<g class="t" font-size="14" fill="#2e7d4f"><text x="414" y="148" fill="#2e7d4f">EXACT</text><text x="414" y="166" fill="#2e7d4f">0.9</text><text x="414" y="404" fill="#2e7d4f">EXACT</text><text x="414" y="422" fill="#2e7d4f">0.9</text><text x="414" y="590" fill="#2e7d4f">EXACT</text></g>
+<!-- CEDS hub -->
+<rect x="490" y="44" width="500" height="470" rx="16" fill="#e8f4f2" stroke="#7ec4bb" stroke-width="2"/>
+<text x="514" y="80" class="t" font-size="26">CEDS hub</text>
+<text x="514" y="104" class="m" font-size="14">HubDefinition · CEDS 14.0.0.0</text>
+<text x="514" y="134" class="m" font-size="13" font-weight="600" letter-spacing="1.2">CEDS ONTOLOGY ELEMENTS, AS PUBLISHED</text>
+<rect x="514" y="146" width="210" height="62" rx="8" fill="#fff" stroke="#9cc9c2"/>
+<text x="530" y="172" class="t" font-size="17">Person Birth</text><text x="530" y="194" class="m" font-size="13">class · C200376</text>
+<rect x="740" y="146" width="226" height="62" rx="8" fill="#fff" stroke="#9cc9c2"/>
+<text x="756" y="172" class="t" font-size="17">Birthdate</text><text x="756" y="194" class="m" font-size="13">property · P000033 · date</text>
+<g stroke="#5b8f9a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#hd)"><path d="M619 208 V246"/><path d="M853 208 V246"/></g>
+<text x="626" y="232" class="m" font-size="12">names</text><text x="860" y="232" class="m" font-size="12">names</text>
+<rect x="514" y="252" width="452" height="182" rx="12" fill="#fff" stroke="#1f3a6b" stroke-width="3"/>
+<text x="534" y="278" class="m" font-size="12.5" font-weight="600" letter-spacing="1.2">HUBREFERENCE · MEANING CARD</text>
+<text x="534" y="316" class="t" font-size="32" fill="#1f3a6b" style="fill:#1f3a6b">Birthdate</text>
+<text x="534" y="344" class="b" font-size="16">the tuple Person Birth → Birthdate</text>
+<text x="534" y="370" class="b" font-size="15" font-style="italic" fill="#555">“The year, month and day on which a person was born.”</text>
+<text x="534" y="398" class="m" font-size="12.5" fill="#2e6f7a" style="fill:#2e6f7a">w3id.org/EDUcore/CEDStandards/hub/</text>
+<text x="534" y="416" class="m" font-size="12.5" style="fill:#2e6f7a">14.0.0.0/4d7d021fa056… (permanent address)</text>
+<rect x="514" y="446" width="452" height="56" rx="8" fill="none" stroke="#9cc9c2" stroke-dasharray="6 5"/>
+<text x="530" y="469" class="b" font-size="14">Birthdate Verification · Military Discharge Date · …</text>
+<text x="530" y="490" class="m" font-size="13">117,839 CEDS cards in all, each naming its own elements</text>
+<!-- CTDL hub -->
+<rect x="490" y="534" width="500" height="150" rx="16" fill="#efe9f7" stroke="#a28bd1" stroke-width="2"/>
+<text x="514" y="568" class="t" font-size="22">CTDL hub</text><text x="628" y="568" class="b" font-size="16">(a peer, not a subordinate)</text>
+<text x="514" y="590" class="m" font-size="13">HubDefinition · CTDL Release 20260927 · 13,996 cards</text>
+<text x="514" y="618" class="b" font-size="15.5">Every element is mapped to each hub separately.</text>
+<text x="514" y="640" class="b" font-size="15.5">We never chain from one hub to the other.</text>
+<text x="514" y="666" class="m" font-size="13">Its cards name CTDL elements. Birthdate: judge declined.</text>
+<!-- right column -->
+<rect x="1010" y="44" width="260" height="248" rx="12" fill="#fbf3e6" stroke="#e1c9a0" stroke-width="1.5"/>
+<text x="1028" y="74" class="m" font-size="13" font-weight="600" letter-spacing="1.2">EVERY ARROW CARRIES</text>
+<g class="b" font-size="15"><text x="1028" y="102"><tspan font-weight="700" class="t" font-size="15">relation</tspan> EXACT_MATCH</text><text x="1028" y="126"><tspan class="t" font-size="15">confidence</tspan> 0.9</text><text x="1028" y="150"><tspan class="t" font-size="15">kind</tspan> inferred</text><text x="1028" y="174"><tspan class="t" font-size="15">source</tspan> bridge-jev (AI judge)</text><text x="1028" y="198"><tspan class="t" font-size="15">basis</tspan> derived</text><text x="1028" y="222"><tspan class="t" font-size="15">assertion</tspan> its own URI</text></g>
+<text x="1028" y="254" class="b" font-size="14" font-style="italic">A mapping is a judgment,</text><text x="1028" y="274" class="b" font-size="14" font-style="italic">never presented as fact.</text>
+<rect x="1010" y="308" width="260" height="176" rx="12" fill="#eef6ea" stroke="#9cc79a" stroke-width="1.5"/>
+<text x="1028" y="338" class="m" font-size="13" font-weight="600" letter-spacing="1.2">SAME CARD, SAME MEANING</text>
+<g class="b" font-size="15.5"><text x="1028" y="366">Ed-Fi BirthDate and</text><text x="1028" y="388">LIF birthDate correspond</text><text x="1028" y="410">because both land here.</text></g>
+<text x="1028" y="442" class="t" font-size="16">Nobody mapped them</text><text x="1028" y="464" class="t" font-size="16">to each other.</text>
+<text x="1010" y="516" class="m" font-size="13" font-weight="600" letter-spacing="1.2">FOUR RELATIONS (SKOS)</text>
+<g stroke-width="3" fill="none">
+ <path d="M1010 544 H1060" stroke="#2e7d4f"/>
+ <path d="M1010 574 H1060" stroke="#3b6fd6" stroke-width="2"/>
+ <path d="M1010 600 H1060 M1010 606 H1060" stroke="#7a5bc2" stroke-width="2"/>
+ <path d="M1010 634 H1060" stroke="#d98a2b" stroke-dasharray="3 4"/>
+</g>
+<g class="b" font-size="15"><text x="1072" y="549">exact · same meaning</text><text x="1072" y="579">close · nearly the same</text><text x="1072" y="608">narrow · hub is narrower</text><text x="1072" y="639">broad · hub is broader</text></g>
+</svg>
+</div>
+   <p class="hubcap">EDUcore matches metadata: every standard’s field lands on one shared meaning card.</p>
+  </section>
+  <section class="slide d7">
+   <div class="kick">Beyond metadata: a possible next step</div>
+   <h2>The same engine could match content, too</h2>
+   <div class="hubwrap"><svg class="hubfig" viewBox="0 0 1280 720" role="img" aria-label="Content matching: the CASE statement 6.RP.A.1 is embedded, retrieved, judged and ranked against O*NET and Credential Engine competencies, using the same EDUcore engine that maps standards.">
+<defs>
+ <marker id="cg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#1f3a6b"/></marker>
+</defs>
+<style>.t{font-family:Montserrat,Arial,sans-serif;font-weight:700;fill:#121418}.b{font-family:"Proza Libre",Georgia,serif;fill:#333}.m{font-family:"Roboto Mono",monospace;fill:#6b6763}</style>
+<text x="20" y="26" class="m" font-size="15" font-weight="600" letter-spacing="1.5">ONE CONTENT STATEMENT, AS PUBLISHED</text>
+<rect x="20" y="44" width="330" height="270" rx="12" fill="#fff" stroke="#c9c4bb" stroke-width="1.5"/>
+<text x="40" y="78" class="t" font-size="22">CASE · Common Core</text>
+<text x="40" y="102" class="m" font-size="14">CFItem · fullStatement</text>
+<rect x="40" y="118" width="290" height="176" rx="14" fill="#efe9f7" stroke="#7a5bc2" stroke-width="2"/>
+<text x="58" y="150" class="t" font-size="24" style="fill:#4a2f8f">6.RP.A.1</text>
+<text x="58" y="174" class="t" font-size="16">Ratio Concepts &amp; Language</text>
+<g class="b" font-size="15" font-style="italic"><text x="58" y="202">“Understand the concept of a ratio</text><text x="58" y="222">and use ratio language to describe</text><text x="58" y="242">a ratio relationship between two</text><text x="58" y="262">quantities.”</text></g>
+<text x="58" y="284" class="m" font-size="12.5">grade 6 · mathematics</text>
+
+<text x="20" y="350" class="m" font-size="15" font-weight="600" letter-spacing="1.5">CANDIDATE POOLS IN THE GRAPH</text>
+<g>
+ <rect x="20" y="364" width="330" height="70" rx="10" fill="#fff" stroke="#c9c4bb"/><text x="38" y="394" class="t" font-size="17">O*NET</text><text x="38" y="417" class="m" font-size="13">skills · knowledge · work activities</text>
+ <rect x="20" y="444" width="330" height="70" rx="10" fill="#fff" stroke="#c9c4bb"/><text x="38" y="474" class="t" font-size="17">Credential Engine</text><text x="38" y="497" class="m" font-size="13">CTDL-ASN · credentialfinder.org</text>
+ <rect x="20" y="524" width="330" height="70" rx="10" fill="#fff" stroke="#c9c4bb"/><text x="38" y="554" class="t" font-size="17">CASE frameworks</text><text x="38" y="577" class="m" font-size="13">other grades and states</text>
+ <text x="20" y="624" class="b" font-size="15">Each pool is loaded as published,</text><text x="20" y="646" class="b" font-size="15">with its own identifiers kept.</text>
+</g>
+<g fill="none" stroke="#1f3a6b" stroke-width="2.5" marker-end="url(#cg)"><path d="M330 206 C 370 206, 370 200, 392 200"/></g>
+<g fill="none" stroke="#9aa7c4" stroke-width="2" stroke-dasharray="6 5"><path d="M352 399 C 374 399, 372 360, 392 340"/><path d="M352 479 C 378 479, 376 370, 392 352"/><path d="M352 559 C 382 559, 380 380, 392 364"/></g>
+
+<!-- engine -->
+<rect x="394" y="44" width="470" height="530" rx="16" fill="#e8f4f2" stroke="#7ec4bb" stroke-width="2"/>
+<text x="418" y="80" class="t" font-size="26">The same EDUcore engine</text>
+<text x="418" y="104" class="m" font-size="14">Neo4j graph · the one that maps standards</text>
+<g>
+ <rect x="418" y="124" width="422" height="88" rx="10" fill="#fff" stroke="#9cc9c2"/>
+ <circle cx="446" cy="168" r="16" fill="#1f3a6b"/><text x="446" y="174" text-anchor="middle" class="t" font-size="16" style="fill:#fff">1</text>
+ <text x="474" y="156" class="t" font-size="18">Embed</text>
+ <text x="474" y="180" class="b" font-size="15">The statement becomes a meaning vector,</text><text x="474" y="200" class="b" font-size="15">like every node in the graph.</text>
+
+ <rect x="418" y="222" width="422" height="88" rx="10" fill="#fff" stroke="#9cc9c2"/>
+ <circle cx="446" cy="266" r="16" fill="#1f3a6b"/><text x="446" y="272" text-anchor="middle" class="t" font-size="16" style="fill:#fff">2</text>
+ <text x="474" y="254" class="t" font-size="18">Retrieve, two ways</text>
+ <text x="474" y="278" class="b" font-size="15">Meaning search + keyword search, fused</text><text x="474" y="298" class="b" font-size="15">by rank: “ratio”, “proportion”, “rate”.</text>
+
+ <rect x="418" y="320" width="422" height="88" rx="10" fill="#fff" stroke="#9cc9c2"/>
+ <circle cx="446" cy="364" r="16" fill="#1f3a6b"/><text x="446" y="370" text-anchor="middle" class="t" font-size="16" style="fill:#fff">3</text>
+ <text x="474" y="352" class="t" font-size="18">Judge each candidate</text>
+ <text x="474" y="376" class="b" font-size="15">An AI judge picks the relation (exact, close,</text><text x="474" y="396" class="b" font-size="15">broad, narrow) and a confidence.</text>
+
+ <rect x="418" y="418" width="422" height="88" rx="10" fill="#fff" stroke="#1f3a6b" stroke-width="2.5"/>
+ <circle cx="446" cy="462" r="16" fill="#c43825"/><text x="446" y="468" text-anchor="middle" class="t" font-size="16" style="fill:#fff">4</text>
+ <text x="474" y="450" class="t" font-size="18">Rank and record</text>
+ <text x="474" y="474" class="b" font-size="15">Ranked matches, each saved as an assertion</text><text x="474" y="494" class="b" font-size="15">with its own URI. People confirm.</text>
+</g>
+<text x="418" y="542" class="m" font-size="13">EDUcore today: metadata.</text>
+<text x="418" y="561" class="m" font-size="13">Content would be a new input.</text>
+<g fill="none" stroke="#1f3a6b" stroke-width="3" marker-end="url(#cg)"><path d="M864 300 H 888"/></g>
+
+<!-- ranked results -->
+<text x="890" y="26" class="m" font-size="15" font-weight="600" letter-spacing="1.5">RANKED MATCHES</text>
+<g>
+ <rect x="890" y="44" width="380" height="104" rx="12" fill="#fff" stroke="#2e7d4f" stroke-width="2"/>
+ <text x="906" y="72" class="t" font-size="22" style="fill:#2e7d4f">1</text><text x="932" y="72" class="t" font-size="16">Credential Engine competency</text>
+ <text x="932" y="96" class="b" font-size="14.5">“Use ratios and rates to compare</text><text x="932" y="115" class="b" font-size="14.5">quantities” (workforce math framework)</text>
+ <text x="932" y="138" class="m" font-size="13" style="fill:#2e7d4f">closeMatch · 0.86</text>
+
+ <rect x="890" y="158" width="380" height="104" rx="12" fill="#fff" stroke="#3b6fd6" stroke-width="2"/>
+ <text x="906" y="186" class="t" font-size="22" style="fill:#3b6fd6">2</text><text x="932" y="186" class="t" font-size="16">CASE · 7.RP.A.2</text>
+ <text x="932" y="210" class="b" font-size="14.5">“Recognize and represent proportional</text><text x="932" y="229" class="b" font-size="14.5">relationships between quantities.”</text>
+ <text x="932" y="252" class="m" font-size="13" style="fill:#3b6fd6">next in progression · 0.81</text>
+
+ <rect x="890" y="272" width="380" height="104" rx="12" fill="#fff" stroke="#7a5bc2" stroke-width="2"/>
+ <text x="906" y="300" class="t" font-size="22" style="fill:#7a5bc2">3</text><text x="932" y="300" class="t" font-size="16">O*NET skill · Mathematics</text>
+ <text x="932" y="324" class="b" font-size="14.5">“Using mathematics to solve</text><text x="932" y="343" class="b" font-size="14.5">problems.” (2.A.1.e)</text>
+ <text x="932" y="366" class="m" font-size="13" style="fill:#7a5bc2">broadMatch · 0.74 · hub is broader</text>
+
+ <rect x="890" y="386" width="380" height="104" rx="12" fill="#fff" stroke="#d98a2b" stroke-width="2" stroke-dasharray="6 4"/>
+ <text x="906" y="414" class="t" font-size="22" style="fill:#d98a2b">4</text><text x="932" y="414" class="t" font-size="16">O*NET knowledge · Mathematics</text>
+ <text x="932" y="438" class="b" font-size="14.5">Arithmetic, algebra, geometry,</text><text x="932" y="457" class="b" font-size="14.5">statistics and their uses (2.C.4.a)</text>
+ <text x="932" y="480" class="m" font-size="13" style="fill:#d98a2b">broadMatch · 0.68</text>
+</g>
+<rect x="890" y="504" width="380" height="140" rx="12" fill="#fbf3e6" stroke="#e1c9a0" stroke-width="1.5"/>
+<text x="908" y="532" class="m" font-size="13" font-weight="600" letter-spacing="1.2">WHY IT MATTERS</text>
+<g class="b" font-size="15"><text x="908" y="558">A sixth-grade standard now points to</text><text x="908" y="580">real jobs and credentials, and to what</text><text x="908" y="602">comes next, with every link scored</text><text x="908" y="624">and traceable.</text></g>
+
+<rect x="394" y="590" width="470" height="94" rx="14" fill="#efe9f7" stroke="#a28bd1" stroke-width="2"/>
+<text x="418" y="622" class="t" font-size="18">Matches are judgments, not facts</text>
+<g class="b" font-size="14.5"><text x="418" y="646">Every link carries relation, confidence, rank,</text><text x="418" y="666">judge and source, so a person can review it.</text></g>
+<text x="20" y="700" class="m" font-size="12.5">Matches, scores and the Credential Engine competency are illustrative. O*NET element IDs are real.</text>
+</svg>
+</div>
+  </section>
+  <section class="slide d6b">
+   <div class="kick">Your turn</div>
+   <h2>Get an EDUcore account and try it yourself</h2>
+   <div class="signup">
+    <a class="url" id="anchorCard" href="https://educore.dev" target="_blank" rel="noopener">educore.dev</a>
+    <ol class="demo">
+     <li><span><b>Sign up</b> for an account at educore.dev.</span></li>
+     <li><span><b>Connect</b> the EDUcore MCP server in Claude (access guide: educore.dev/explore/access-guide).</span></li>
+     <li><span><b>Paste</b> the use-case prompts from this presentation and watch the threads connect.</span></li>
+    </ol>
+   </div>
+   <div class="foot"><span>EDUCORE · DEMO DAY</span><span>07 / 07</span></div>
+  </section>
+  <svg id="thread" viewBox="0 0 1600 900" aria-hidden="true">
+   <defs><filter id="tg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+   <filter id="tg2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter></defs>
+   <g id="tGroup" opacity="0">
+    <path id="tGlow" fill="none" stroke="#ffb53a" stroke-width="20" stroke-linecap="round" filter="url(#tg)" opacity=".55" pathLength="1"/>
+    <path id="tCore" fill="none" stroke="#ffcf6b" stroke-width="4.2" stroke-linecap="round" pathLength="1"/>
+    <path id="tShine" fill="none" stroke="#fff8e0" stroke-width="1.6" stroke-linecap="round" pathLength="100" stroke-dasharray="3 22"/>
+    <path id="tFray" fill="none" stroke="#ffd98a" stroke-width="1.3" stroke-linecap="round" opacity=".85"/>
+    <circle id="tSpark" r="7" fill="#fff3c4" filter="url(#tg2)"/>
+   </g>
+   <path id="tHit" fill="none" stroke="transparent" stroke-width="56" stroke-linecap="round"/>
+  </svg>
+ </div>
+ <div id="deckHint">click or → to advance</div>
+</div>
+
+<div id="hud">
+ <div id="tag"><i></i>EDUcore · Pull the thread</div>
+ <nav id="rail" aria-label="Chapters"></nav>
+ <section id="narr" aria-live="polite"><div id="nCode"></div><h2 id="nTitle"></h2><div id="nBody"></div></section>
+ <aside id="info" aria-label="Details"></aside>
+ <aside id="log" aria-label="Use case"><div class="tabs" id="ucTabs"></div><div id="ucBody"></div></aside>
+ <div id="hint">drag to orbit · scroll to zoom · click a spool · H hides panels</div>
+ <div id="ctl">
+  <button id="bPrev">Prev</button>
+  <button id="bNext" style="--c:var(--sf)">Next</button>
+  <button id="bSnd" style="--c:#cfe6ff">Sound on</button>
+  <button id="bDeck" style="--c:#ffc2d6">Slides</button>
+ </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const TAU=Math.PI*2;
+let seed=11;
+const rand=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v;
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-((-2*x+2)**3)/2};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PAL=['#e0453a','#f2c14e','#f3e8cf','#7fc8ff','#ff7aa8','#3fc1b0','#b99cff'];
+
+/* ---------------- content ---------------- */
+const CH=[
+ {name:'Arrival',title:'Every standard is its own spool',text:'Each education and workforce standard is wound with its own native language: Ed-Fi, SIF, CASE, PESC, JEDx, LER, EDU-net. Each was spun for a reason, and none of them is going away.',cam:{yaw:.55,pitch:.32,dist:1550,ty:40},s:{}},
+ {name:'The seams',title:'Meaning tangles at the seams',text:'Centralized models flatten nuance. Federation keeps it, but shifts the work to the seams between standards. Today every crosswalk is hand-knotted, point to point, and slips the moment a standard releases.',cam:{yaw:1.1,pitch:.55,dist:1300,ty:0},s:{gaps:1}},
+ {name:'The spine',title:'Two strands, one needle',text:'EDUcore spins two strands into one linked-data spine. CEDS describes the record. CTDL describes the offering. Stored natively in Neo4j: 117,839 CEDS cards and 13,996 CTDL cards, stitched together by SSSOM mappings.',cam:{yaw:1.67,pitch:.34,dist:940,ty:70},s:{helix:1}},
+ {name:'The weave',title:'From raw standard to cited meaning',steps:[['Forge natively','Each specification is loaded with its native classes intact. No one has to unwind their ontology.'],['Anchor on tuples','Every term is threaded to a CEDS or CTDL domain · property · value tuple on the spine.'],['Grade every match','Inferred matches are graded and confirmed by people: exact, close or broad.'],['Store & serve','SSSOM mappings with provenance live in Neo4j, served through the eye of the needle: versioned API and MCP endpoints.']],cam:{yaw:2.25,pitch:.38,dist:1200,ty:40},s:{helix:1}},
+ {name:'Skills genome',title:'CSGA defines meaning. EDUcore connects it.',text:'The skills genome spirals above every spool. EDUcore matches the metadata each system uses, so CSGA’s skill, competency and credential definitions can reach K-12 records, transcripts, job data and learner wallets without anyone changing schema.',cam:{yaw:3.2,pitch:.14,dist:1600,ty:250},s:{helix:1,genome:1}},
+ {name:'Use cases',title:'Three use cases. Pick one.',text:'',uc:true,still:true,cam:{yaw:3.95,pitch:.46,dist:1800,ty:150},s:{helix:1,genome:.22,probe:1}},
+ {name:'Keep your ontology',title:'Keep your ontology. Agree on the meaning.',text:'Explore the Data Model Explorer, try the live MCP endpoint, and bring your spool into the weave.',cta:true,cam:{yaw:5.0,pitch:.42,dist:1850,ty:130},s:{helix:1,genome:1}}
+];
+const ISLD=[
+ {id:'edfi',name:'Ed-Fi',sub:'K-12 operational data',hue:'#3fc1b0',g:'exactMatch',classes:['Student','StudentSchoolAssociation','Course','Grade','Assessment'],desc:'K-12 operational data standard used by states and districts, aligned alongside CEDS, SIF and 1EdTech CASE in the data-enclave layer.'},
+ {id:'sif',name:'SIF',sub:'K-12 data exchange',hue:'#7fc8ff',g:'exactMatch',classes:['StudentPersonal','SchoolInfo','StudentSchoolEnrollment','SectionInfo'],desc:'K-12 data exchange specification. EDUcore standardizes person, organization and event across it and its neighbors.'},
+ {id:'case',name:'CASE',sub:'1EdTech competency frameworks',hue:'#b99cff',g:'closeMatch',classes:['CFDocument','CFItem','CFAssociation','CFRubric'],desc:'1EdTech Competencies and Academic Standards Exchange: publishes competency frameworks and the associations between them.'},
+ {id:'pesc',name:'PESC',sub:'Postsecondary records',hue:'#ff9a4d',g:'exactMatch',classes:['CollegeTranscript','AcademicRecord','Course','AcademicAward'],desc:'Postsecondary Electronic Standards Council: transcripts and academic records that move between institutions.'},
+ {id:'jedx',name:'JEDx · HR Open',sub:'Jobs & employment data',hue:'#ff7aa8',g:'closeMatch',classes:['Job','Worker','Employer','Competency'],desc:'Workforce schemas and JSON-LD templates for jobs and employment data, including the Arkansas NDP work.'},
+ {id:'ler',name:'LER',sub:'Trusted Career Profile · CLR · Open Badges',hue:'#f2c14e',g:'broadMatch',classes:['ClrCredential','Achievement','Result','Alignment'],desc:'Learning and employment records: CLR, Open Badges and the Trusted Career Profile, mapped through workforce templates.'},
+ {id:'enet',name:'EDU-net',sub:'Data enclaves',hue:'#9bd36a',g:'closeMatch',classes:['Person','Organization','Event'],desc:'Data enclaves where person, organization and event are standardized so AI can run cross-enclave queries.'}
+];
+const GENOME_WORDS=['Skill','Competency','Knowledge','Ability','Task','Proficiency','Evidence','Credential','Occupation'];
+const UC=[
+ {who:'Hiring manager',col:'#f2c14e',action:'use AI to screen and rank applicants based on their résumés',value:'improve the efficacy of new hires',
+  docs:[{k:'posting',t:'Job posting',s:'title + description',a:-.75},{k:'resumes',t:'Applicant résumés',s:'three applicants',a:-.2,i:1,from:2},{k:'rank',t:'Ranked shortlist',s:'map + gap per applicant',a:.35,from:5}],
+  steps:[
+   {h:'Load the job posting',t:'The hiring manager loads a job posting and its description.',path:['posting','eye'],tag:['eye','posting received']},
+   {h:'Extract a CASE taxonomy',t:'AI extrapolates a CASE taxonomy, a CFDocument with CFItems, from the posting. EDUcore supplies the CASE fields and their CEDS mapping.',path:['eye','case'],tag:['case','CFDocument + CFItems']},
+   {h:'Applicants post résumés',t:'Applicants post their résumés.',path:['far','resumes'],tag:['resumes','3 résumés in']},
+   {h:'Load the résumés',t:'The hiring manager loads the résumés.',path:['resumes','eye'],tag:['eye','résumés received']},
+   {h:'Extract CLR claims',t:'AI extrapolates CLR claims of the CASE items from each résumé. EDUcore confirms a CLR Alignment can point straight at a CASE CFItem.',path:['eye','ler','case'],tag:['ler','CLR claims ↔ CASE items']},
+   {h:'Rank, map and gap',t:'AI or another system compares each applicant’s claims to every CASE statement in the posting against a rubric: approaches, meets or exceeds. It ranks the applicants and gives each a predicted map and gap analysis, citing EDUcore’s metadata.',path:['ler','case','eye','rank'],tag:['rank','ranked + gaps'],gap:true,
+    x:`<div class="xh">Ranked against 5 CASE statements · illustrative</div>
+     <div class="ap"><span>Applicant A</span><div class="bar"><i class="ex" style="width:20%"></i><i class="me" style="width:60%"></i><i class="apr" style="width:20%"></i></div><b>#1</b></div>
+     <div class="ap"><span>Applicant B</span><div class="bar"><i class="me" style="width:40%"></i><i class="apr" style="width:40%"></i><i class="gp" style="width:20%"></i></div><b>#2</b></div>
+     <div class="ap"><span>Applicant C</span><div class="bar"><i class="me" style="width:20%"></i><i class="apr" style="width:40%"></i><i class="gp" style="width:40%"></i></div><b>#3</b></div>
+     <div class="lg"><span style="--k:#3fa36b">exceeds</span><span style="--k:#9bd36a">meets</span><span style="--k:#f2c14e">approaches</span><span style="--k:#e0453a">gap</span></div>`}
+  ]},
+ {who:'Student',col:'#7fc8ff',action:'see how the courses I’m taking can inform my career',value:'discover careers through the skills I’m doing well in',
+  docs:[{k:'transcript',t:'My transcript',s:'courses + grades',a:-.85},{k:'cgn',t:'CASE Global Network',s:'or a GoldSeam-type MCP service',a:-.4,i:1,from:1},{k:'onet',t:'O*NET occupations',s:'O*NET-SOC · skills + tasks',a:.05,from:2},{k:'ce',t:'Credential Engine',s:'course ↔ credential matches',a:.45,i:1,from:4}],
+  steps:[
+   {h:'Bring the transcript',t:'The student imports a transcript, or enters completed courses and grades.',path:['transcript','eye'],tag:['eye','transcript received']},
+   {h:'Map courses to competencies',t:'AI or a content service (CASE Global Network, GoldSeam-type) maps each course to competency statements. EDUcore supplies the CTDL-ASN fields they’re written in.',path:['eye','cgn','case'],tag:['case','competency statements']},
+   {h:'Choose occupations',t:'The student picks occupations of interest. O*NET supplies codes, skills and tasks; EDUcore shows how CTDL records an occupation and its O*NET-SOC code. A JEDx server can add real job postings.',path:['eye','onet','ctdl'],tag:['onet','O*NET-SOC + skills']},
+   {h:'Courses become CASE objects',t:'The transcript becomes CASE objects, using the CASE fields EDUcore describes, and a content matcher (GoldSeam-type) matches them to the occupations’ O*NET skills.',path:['transcript','eye','case','onet'],tag:['case','courses as CASE objects']},
+   {h:'Find credential matches',t:'Credential Engine supplies existing course-to-credential matches for those careers, such as Data Science. EDUcore explains how CTDL links them.',path:['eye','ce','ctdl'],tag:['ctdl','credential matches in CTDL'],
+    x:`<div class="xh">Careers from your strongest courses · illustrative</div><ul><li><b>Data Science</b>: Statistics (A), Intro to Programming (A−) match 3 registered credentials</li><li><b>Business Analysis</b>: Statistics (A), Economics (B+)</li><li><b>Software Development</b>: Intro to Programming (A−)</li></ul>`}
+  ]},
+ {who:'Learning company',col:'#9bd36a',action:'see what students already know, and what course sequence to recommend',value:'have students take only the courses they need for a career group',
+  docs:[{k:'catalog',t:'Course catalog',s:'degrees + courses in CTDL',a:-.85},{k:'career',t:'Career group',s:'CTDL Occupations · O*NET-SOC',a:-.4,i:1,from:2},{k:'prior',t:'Prior learning records',s:'one student',a:.05,from:4},{k:'seq',t:'Recommended sequence',s:'waivers + order',a:.45,i:1,from:6}],
+  steps:[
+   {h:'Load the catalog',t:'The learning company loads its catalog. Degrees and courses are described in CTDL, whose classes EDUcore already holds.',path:['catalog','eye','ctdl'],tag:['ctdl','degrees + courses in CTDL']},
+   {h:'Outcomes as CASE',t:'AI reads published outcomes, or extrapolates missing ones, as a CASE (or CTDL-ASN) taxonomy. EDUcore shows how those CASE fields map to CEDS and CTDL.',path:['ctdl','case'],tag:['case','outcome taxonomy']},
+   {h:'Define the career group',t:'The learning company defines a career group as a set of CTDL Occupations keyed by O*NET-SOC code. AI turns each occupation’s O*NET skills and tasks into the CASE statements the group requires.',path:['career','ctdl','case'],tag:['career','required CASE statements']},
+   {h:'Flag catalog gaps',t:'AI or another system compares the catalog to the career group and flags CASE statements that no course covers.',path:['catalog','case','career'],tag:['case','2 uncovered statements'],gap:true,
+    x:`<div class="xh">Catalog gaps · illustrative</div><ul><li>Communicate model results to non-technical audiences</li><li>Apply data privacy and ethics rules</li></ul>`},
+   {h:'Prior learning → CLR claims',t:'A student submits prior learning records. AI converts them into CLR claims against CASE items, using the CLR fields EDUcore describes.',path:['prior','eye','ler'],tag:['ler','CLR claims ↔ CASE items']},
+   {h:'Compare with the rubric',t:'AI or another system compares the student’s claims to the career group’s requirements using the approaches / meets / exceeds rubric.',path:['ler','case','career'],tag:['career','approaches · meets · exceeds']},
+   {h:'Recommend a sequence',t:'The system recommends a sequence. It waives courses whose CASE statements the student already meets above a confidence threshold, and orders the rest by prerequisites.',path:['career','eye','seq'],tag:['seq','sequence ready'],
+    x:`<div class="xh">Recommended sequence · illustrative</div><ul><li><s>DATA 101</s> waived · meets (0.91)</li><li><s>STAT 110</s> waived · exceeds (0.95)</li><li>DATA 220 → DATA 310 → DATA 400 capstone</li></ul>`}
+  ]}
+];
+const GCOL={exactMatch:'#9bd36a',closeMatch:'#f2c14e',broadMatch:'#b99cff'};
+
+/* ---------------- canvas setup ---------------- */
+const cv=$('#cv'),g=cv.getContext('2d');
+let W=1,H=1,DPR=1,F=800,bg=null,vig=null;
+const spr={};
+function rgb(h){const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]}
+function hexA(h,a){const [r,gg,b]=rgb(h);return `rgba(${r},${gg},${b},${a})`}
+function mix(h1,h2,t,a=1){const A=rgb(h1),Bc=rgb(h2);return `rgba(${A.map((v,i)=>Math.round(lerp(v,Bc[i],t))).join(',')},${a})`}
+function sprite(col){if(spr[col])return spr[col];const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,250,235,1)');gr.addColorStop(.16,col);gr.addColorStop(.42,hexA(col,.3));gr.addColorStop(1,hexA(col,0));x.fillStyle=gr;x.fillRect(0,0,64,64);return spr[col]=c}
+function glow(x,y,r,col,a){if(a<=.003||r<.5)return;g.globalAlpha=Math.min(1,a);g.drawImage(sprite(col),x-r,y-r,r*2,r*2)}
+function buildBg(){
+ seed=3;bg=document.createElement('canvas');bg.width=W;bg.height=H;const x=bg.getContext('2d');
+ const gr=x.createRadialGradient(W*.5,H*.38,0,W*.5,H*.42,Math.hypot(W,H)*.65);gr.addColorStop(0,'#1d2768');gr.addColorStop(.45,'#0e1440');gr.addColorStop(1,'#04061a');x.fillStyle=gr;x.fillRect(0,0,W,H);
+ // woven cloth texture
+ const t=document.createElement('canvas');t.width=t.height=8;const tx=t.getContext('2d');
+ tx.fillStyle='rgba(255,255,255,.045)';tx.fillRect(0,0,4,2);tx.fillRect(4,4,4,2);tx.fillStyle='rgba(0,0,0,.18)';tx.fillRect(0,2,8,1);tx.fillRect(2,0,1,8);tx.fillStyle='rgba(255,255,255,.03)';tx.fillRect(6,0,1,8);
+ x.fillStyle=x.createPattern(t,'repeat');x.fillRect(0,0,W,H);
+ // slubs: irregular thicker fibers in the cloth
+ for(let i=0;i<W*H/2600;i++){x.globalAlpha=.05+rand()*.07;x.fillStyle=rand()<.5?'#9fb3ff':'#f3e8cf';x.fillRect(rand()*W,rand()*H,3+rand()*14,1)}
+ x.globalAlpha=1;
+ // faint embroidered spiral watermark
+ x.strokeStyle='rgba(243,232,207,.05)';x.lineWidth=1;x.setLineDash([5,5]);x.beginPath();for(let a=0;a<TAU*7;a+=.05){const r=8*Math.exp(.13*a);const px=W*.5+Math.cos(a)*r,py=H*.42+Math.sin(a)*r*.9;a?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([]);
+ vig=document.createElement('canvas');vig.width=W;vig.height=H;const v=vig.getContext('2d');const vg=v.createRadialGradient(W/2,H*.42,Math.min(W,H)*.35,W/2,H/2,Math.hypot(W,H)*.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(2,3,14,.8)');v.fillStyle=vg;v.fillRect(0,0,W,H);
+}
+function resize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);g.setTransform(DPR,0,0,DPR,0,0);F=Math.min(W*1.25,H*1.05);buildBg();fitStage()}
+
+/* ---------------- 3D camera ---------------- */
+let CXF=.5;const cam={yaw:.2,pitch:.55,dist:3600,ty:300};
+let B={};
+function setBasis(){const cp=Math.cos(cam.pitch);const px=cam.dist*cp*Math.sin(cam.yaw),py=cam.ty+cam.dist*Math.sin(cam.pitch),pz=cam.dist*cp*Math.cos(cam.yaw);
+ let fx=-px,fy=cam.ty-py,fz=-pz;const fl=Math.hypot(fx,fy,fz);fx/=fl;fy/=fl;fz/=fl;
+ let rx=-fz,rz=fx;const rl=Math.hypot(rx,rz);rx/=rl;rz/=rl;
+ const ux=-rz*fy,uy=rz*fx-rx*fz,uz=rx*fy;
+ B={px,py,pz,fx,fy,fz,rx,rz,ux,uy,uz}}
+function P(x,y,z){const dx=x-B.px,dy=y-B.py,dz=z-B.pz;const zz=dx*B.fx+dy*B.fy+dz*B.fz;if(zz<30)return null;const s=F/zz;return{x:W*CXF+(dx*B.rx+dz*B.rz)*s,y:H*.42-(dx*B.ux+dy*B.uy+dz*B.uz)*s,s,z:zz}}
+
+/* ---------------- world objects ---------------- */
+seed=21;
+const FIB=[...Array(150)].map(()=>({x:(rand()-.5)*2000,y:-300+rand()*1000,z:(rand()-.5)*2000,v:5+rand()*12,c:PAL[Math.floor(rand()*PAL.length)],l:6+rand()*10,ph:rand()*TAU,sp:(rand()-.5)*1.5}));
+const ISL=ISLD.map((d,i,arr)=>{const a=i/arr.length*TAU+.35,R=490+(i%2)*95,r=64+(i%3)*14;
+ const o={...d,x:Math.cos(a)*R,y:-40+((i*3)%5)*28,z:Math.sin(a)*R,r,ph:rand()*TAU,rung:1+i*9,la:rand()*TAU};
+ o.nodes=d.classes.map((c,k)=>{const aa=k/d.classes.length*TAU+rand()*.5,rr=r*.78*(.45+rand()*.35);return{c,dx:Math.cos(aa)*rr,dz:Math.sin(aa)*rr,h:18+rand()*22,ph:rand()*TAU}});
+ return o});
+const GAPS=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[0,3],[1,5],[2,6],[4,0]].map(p=>({p,w:[...Array(5)].map(()=>[(rand()-.5)*90,(rand()-.5)*70,(rand()-.5)*90])}));
+const VX=[...Array(170)].map(()=>({a:rand()*TAU,r:rand(),c:PAL[Math.floor(rand()*PAL.length)],w:.6+rand()*1.6}));
+const SEEDS=[...Array(70)].map((_,i)=>({r:Math.sqrt((i+1)/70)*250,a:i*2.39996}));
+let sparks=[];
+
+const HN=64,HY0=-230,HY1=270,NTIP=-300,NTOP=360;
+function hw(i,st){const f=i/(HN-1);const a=f*TAU*2.6+T*.32+st*Math.PI;return[Math.cos(a)*74,HY0+f*(HY1-HY0),Math.sin(a)*74]}
+function rungY(i){return HY0+i/(HN-1)*(HY1-HY0)}
+
+/* ---------------- state ---------------- */
+const S={gaps:0,helix:0,threads:0,clocks:0,genome:0,probe:0,forge:0,grades:0,beacon:0};
+const ST={...S};
+let T=0,mode='deck',ch=0,wstep=0,drift=0,uYaw=0,uPitch=0,uZoom=1,dragW=null,worldA=0,warpA=0,warpV=0,warpC={x:0,y:0},pullT0=0,sel=null,hover=null,hudHidden=false;
+let labels=[];
+const L=(x,y,t,f,c,a,al='center')=>{if(a>.02)labels.push({x,y,t,f,c,a,al})};
+
+/* ---------------- drawing helpers ---------------- */
+function hull(p){p=p.slice().sort((a,b)=>a.x-b.x||a.y-b.y);const cr=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x);const lo=[],up=[];for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}for(let i=p.length-1;i>=0;i--){const q=p[i];while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}up.pop();lo.pop();return lo.concat(up)}
+function poly(pts,close){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));if(close)g.closePath()}
+function line(pts){g.beginPath();let st=0;for(const p of pts){if(!p){st=0;continue}st++?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)}}
+function seg(a,b,col,al,w){if(!a||!b)return;g.globalAlpha=clamp(al);g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
+function threadLine(pts,col,w,a){// a thread: soft shadow, body, sheen
+ g.globalCompositeOperation='source-over';g.lineCap='round';g.lineJoin='round';
+ line(pts);g.globalAlpha=a*.35;g.strokeStyle='rgba(0,0,0,.8)';g.lineWidth=w+2.2;g.stroke();
+ g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=w;g.stroke();
+ g.globalCompositeOperation='lighter';g.globalAlpha=a*.35;g.strokeStyle='#fff6e0';g.lineWidth=Math.max(.6,w*.3);g.stroke();g.globalCompositeOperation='source-over';g.globalAlpha=1}
+
+/* ---------------- spools ---------------- */
+function ring(I,rad,y,n,c){const a=[];for(let k=0;k<n;k++){const an=k/n*TAU;const p=P(I.x+Math.cos(an)*rad,y,I.z+Math.sin(an)*rad);if(!p)return null;p.f=p.z<c.z;a.push(p)}return a}
+function drawSpool(I){
+ const y0=I.y+Math.sin(T*.5+I.ph)*10;I.cy=y0;const c=P(I.x,y0,I.z);I.sc=c;if(!c)return;
+ const rb=I.r*.5,rf=I.r*.8,h=I.r*1.1,yb=y0-h/2,yt=y0+h/2,th=9;I.top=yt+th;
+ const fb2=ring(I,rf,yb-th,28,c),fb=ring(I,rf,yb,28,c),bb=ring(I,rb,yb,28,c),bt=ring(I,rb,yt,28,c),ft=ring(I,rf,yt,28,c),ft2=ring(I,rf,yt+th,28,c);
+ if(!fb2||!fb||!bb||!bt||!ft||!ft2)return;
+ const hi=(sel===I||hover===I)?1:0;
+ g.globalCompositeOperation='lighter';glow(c.x,c.y,I.r*2.4*c.s,I.hue,.22+hi*.3);
+ g.globalCompositeOperation='source-over';g.globalAlpha=1;
+ const wood=(pts,a,b)=>{const hl=hull(pts);let x0=1e9,x1=-1e9;for(const p of hl){x0=Math.min(x0,p.x);x1=Math.max(x1,p.x)}const gr=g.createLinearGradient(x0,0,x1,0);gr.addColorStop(0,a);gr.addColorStop(.35,b);gr.addColorStop(1,a);g.fillStyle=gr;poly(hl,1);g.fill()};
+ wood(fb2.concat(fb),'#4a3018','#9a6c3c');
+ g.fillStyle='#b98852';poly(fb,1);g.fill();
+ // wound body
+ const bh=hull(bb.concat(bt));let x0=1e9,x1=-1e9;for(const p of bh){x0=Math.min(x0,p.x);x1=Math.max(x1,p.x)}
+ const gr=g.createLinearGradient(x0,0,x1,0);gr.addColorStop(0,mix(I.hue,'#000000',.7));gr.addColorStop(.32,mix(I.hue,'#ffffff',.25));gr.addColorStop(.5,I.hue);gr.addColorStop(1,mix(I.hue,'#000000',.75));
+ g.fillStyle=gr;poly(bh,1);g.fill();
+ // winding lines (front arcs only)
+ const nW=Math.round(clamp(22*c.s*1.6,8,26));
+ for(let j=1;j<nW;j++){const y=yb+j/nW*h+Math.sin(j*1.7)*1.2;const rr=ring(I,rb*1.01,y,28,c);if(!rr)continue;g.globalAlpha=.45;g.strokeStyle=j%2?mix(I.hue,'#000000',.45):mix(I.hue,'#ffffff',.35);g.lineWidth=.9;
+  g.beginPath();let st=0;for(let k=0;k<=28;k++){const p=rr[k%28];if(!p.f){st=0;continue}st++?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)}g.stroke()}
+ // loose end
+ const la=I.la,lx=I.x+Math.cos(la)*rb,lz=I.z+Math.sin(la)*rb;const le=[];for(let s=0;s<=14;s++){const f=s/14;const sw=Math.sin(T*1.2+I.ph+f*3)*18*f;le.push(P(lx+Math.cos(la)*f*30+sw,y0+4-f*(I.r*1.1)-Math.sin(f*4)*10,lz+Math.sin(la)*f*30+sw*.5))}
+ threadLine(le,I.hue,1.6*c.s+.6,.9);
+ // top flange
+ wood(ft.concat(ft2),'#4a3018','#a87843');
+ const tc=P(I.x,yt+th,I.z);const gf=g.createRadialGradient(tc.x,tc.y,0,tc.x,tc.y,rf*c.s*1.3);gf.addColorStop(0,'#e7c08a');gf.addColorStop(1,'#a8743e');g.fillStyle=gf;poly(ft2,1);g.fill();
+ g.strokeStyle='rgba(90,55,20,.5)';g.lineWidth=1;for(const k of [.45,.65]){const rr=ring(I,rf*k,yt+th,28,c);if(rr){poly(rr,1);g.stroke()}}
+ const hole=ring(I,I.r*.1,yt+th,16,c);if(hole){g.fillStyle='#1a0f06';poly(hole,1);g.fill()}
+ if(hi){g.strokeStyle=I.hue;g.lineWidth=2;g.globalAlpha=.9;poly(ft2,1);g.stroke();g.globalAlpha=1}
+ // pins (native classes)
+ const fp=S.forge;const showL=(fp>.5&&I.rank<3)||sel===I;
+ for(const n of I.nodes){const b=P(I.x+n.dx,yt+th,I.z+n.dz),t=P(I.x+n.dx*1.05,yt+th+n.h,I.z+n.dz*1.05);if(!b||!t)continue;
+  g.globalAlpha=1;g.strokeStyle='#cfd6e2';g.lineWidth=1.2;g.beginPath();g.moveTo(b.x,b.y);g.lineTo(t.x,t.y);g.stroke();
+  const pul=.5+.5*Math.sin(T*3+n.ph),rr=(4.2+fp*1.5*pul)*t.s+1.6;
+  if(fp>.05){g.globalCompositeOperation='lighter';glow(t.x,t.y,rr*4,I.hue,fp*.7*pul);g.globalCompositeOperation='source-over'}
+  const pg=g.createRadialGradient(t.x-rr*.35,t.y-rr*.35,0,t.x,t.y,rr);pg.addColorStop(0,'#ffffff');pg.addColorStop(.35,mix(I.hue,'#ffffff',.2));pg.addColorStop(1,mix(I.hue,'#000000',.45));
+  g.globalAlpha=1;g.fillStyle=pg;g.beginPath();g.arc(t.x,t.y,rr,0,TAU);g.fill();
+  if(showL)L(t.x+rr+6,t.y-4,n.c,`500 ${Math.round(clamp(15*t.s*1.2,11,16))}px Figtree`,'#f6ecd6',.9*Math.max(fp,sel===I?1:0),'left')}
+ const lp=P(I.x,yt+th+I.r*.75+20,I.z);if(lp){const fs=Math.round(clamp(30*lp.s,14,30));L(lp.x,lp.y,I.name,`600 ${fs}px Fraunces`,mix(I.hue,'#ffffff',.25),.97);L(lp.x,lp.y+fs*.85,I.sub,`500 ${Math.round(fs*.5+4)}px Figtree`,'#cdc4b2',.85)}
+}
+
+/* ---------------- needle + double helix ---------------- */
+function drawStrand(arr,col,front,h){g.globalCompositeOperation='source-over';g.lineCap='round';
+ for(let pass=0;pass<3;pass++){g.beginPath();for(let i=1;i<arr.length;i++){const a=arr[i-1],b=arr[i];if(!a||!b||a.f!==front)continue;g.moveTo(a.x,a.y);g.lineTo(b.x,b.y)}
+  if(pass===0){g.globalAlpha=.4*h;g.strokeStyle='#000';g.lineWidth=5}else if(pass===1){g.globalAlpha=h*(front?1:.55);g.strokeStyle=col;g.lineWidth=front?3:2.2}else{g.globalCompositeOperation='lighter';g.globalAlpha=.4*h*(front?1:.4);g.strokeStyle='#fff6e0';g.lineWidth=1}g.stroke()}
+ g.globalCompositeOperation='lighter';arr.forEach((p,i)=>{if(p&&p.f===front&&i%3===0)glow(p.x,p.y,(front?9:6)*p.s+1,col,.7*h)});g.globalCompositeOperation='source-over'}
+function drawNeedle(a0){const tip=P(0,NTIP,0),top=P(0,NTOP,0);if(!tip||!top)return;
+ const dx=top.x-tip.x,dy=top.y-tip.y,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len,w=11*top.s;
+ g.globalCompositeOperation='source-over';g.globalAlpha=a0;
+ const gr=g.createLinearGradient(top.x-nx*w,top.y-ny*w,top.x+nx*w,top.y+ny*w);gr.addColorStop(0,'#3f4656');gr.addColorStop(.3,'#f4f7fc');gr.addColorStop(.55,'#a9b3c4');gr.addColorStop(1,'#2d3340');
+ const sh=(k)=>({x:lerp(tip.x,top.x,k),y:lerp(tip.y,top.y,k)});const m=sh(.82);
+ g.fillStyle=gr;g.beginPath();g.moveTo(tip.x,tip.y);g.lineTo(m.x+nx*w*.9,m.y+ny*w*.9);g.quadraticCurveTo(top.x+nx*w*1.05,top.y+ny*w*1.05,top.x,top.y-(dy/len)*0);g.quadraticCurveTo(top.x-nx*w*1.05,top.y-ny*w*1.05,m.x-nx*w*.9,m.y-ny*w*.9);g.closePath();g.fill();
+ // eye
+ const e0=sh(.88),e1=sh(.965);g.fillStyle='#0b1030';g.beginPath();g.ellipse((e0.x+e1.x)/2,(e0.y+e1.y)/2,Math.hypot(e1.x-e0.x,e1.y-e0.y)/2,w*.28,Math.atan2(dy,dx),0,TAU);g.fill();
+ // glint sliding down the shaft
+ g.globalCompositeOperation='lighter';const gk=(T*.18)%1;const gp=sh(1-gk);glow(gp.x+nx*w*.25,gp.y+ny*w*.25,26*top.s+6,'#ffffff',.5*a0*Math.sin(gk*Math.PI));
+ glow(tip.x,tip.y,18*tip.s+4,'#cfe6ff',.6*a0);g.globalCompositeOperation='source-over';
+ return{e:{x:(e0.x+e1.x)/2,y:(e0.y+e1.y)/2},s:top.s}}
+function drawHelix(){const h=S.helix;if(h<.01)return;const c0=P(0,0,0);
+ const vis=Math.max(2,Math.floor(HN*h));const A=[],Bq=[];
+ for(let i=0;i<vis;i++){const a=P(...hw(i,0)),b=P(...hw(i,1));if(a){const w=hw(i,0);a.f=P(0,w[1],0)?a.z<P(0,w[1],0).z:true}if(b){const w=hw(i,1);b.f=P(0,w[1],0)?b.z<P(0,w[1],0).z:true}A.push(a);Bq.push(b)}
+ drawStrand(A,'#7fc8ff',false,h);drawStrand(Bq,'#ff7aa8',false,h);
+ const nd=drawNeedle(clamp(h*1.4));
+ // stitches (rungs)
+ for(let i=1;i<vis;i+=3){const a=A[i],b=Bq[i];if(!a||!b)continue;const anc=ISL.some(I=>I.rung===i);g.setLineDash([5,4]);seg(a,b,'#f2c14e',(.3+.6*S.threads*(anc?1:.35))*h,(anc?2.2:1.4)*a.s+.4);g.setLineDash([]);
+  if(anc&&S.threads>.3){g.globalCompositeOperation='lighter';glow((a.x+b.x)/2,(a.y+b.y)/2,16*a.s+3,'#f2c14e',S.threads*.8);g.globalCompositeOperation='source-over'}}
+ drawStrand(A,'#7fc8ff',true,h);drawStrand(Bq,'#ff7aa8',true,h);
+ const ta=A[vis-1],tb=Bq[vis-1];
+ if(h>.85&&ta&&tb){const left=ta.x<tb.x;const f=Math.round(clamp(22*ta.s*1.4,13,24));
+  L(ta.x+(left?-18:18),ta.y-12,'CEDS · the record',`600 ${f}px Fraunces`,'#a9dbff',(h-.85)*6.6,left?'right':'left');
+  L(tb.x+(left?18:-18),tb.y-12,'CTDL · the offering',`600 ${f}px Fraunces`,'#ffb3cc',(h-.85)*6.6,left?'left':'right')}
+ const base=P(0,NTIP-10,0);if(base)L(base.x,base.y+24,'EDUcore spine',`600 ${Math.round(clamp(26*base.s*1.3,13,24))}px Fraunces`,'#f6ecd6',h*.95);
+ if(nd&&S.beacon>.02){g.globalCompositeOperation='lighter';glow(nd.e.x,nd.e.y,50*nd.s+8,'#f2c14e',.8*S.beacon*(.7+.3*Math.sin(T*3)));g.globalCompositeOperation='source-over';L(nd.e.x+40*nd.s+14,nd.e.y-16,'the eye · versioned API & MCP',`500 ${Math.round(clamp(17*nd.s*1.4,12,17))}px "IBM Plex Mono"`,'#ffe3a1',S.beacon,'left')}
+}
+
+/* ---------------- threads, tangles, hoops, genome, needle probe ---------------- */
+function threadPts(I){const E=[Math.cos(Math.atan2(I.z,I.x))*20,rungY(I.rung),Math.sin(Math.atan2(I.z,I.x))*20];
+ const sx=I.x,sy=(I.top??I.y)+2,sz=I.z,cx=(sx+E[0])*.5,cy=Math.max(sy,E[1])+150,cz=(sz+E[2])*.5;const out=[];
+ for(let k=0;k<=28;k++){const t=k/28,u=1-t;out.push([u*u*sx+2*u*t*cx+t*t*E[0],u*u*sy+2*u*t*cy+t*t*E[1],u*u*sz+2*u*t*cz+t*t*E[2]])}return out}
+function drawThreads(){if(S.threads<.01)return;
+ ISL.forEach((I,i)=>{const pr=clamp(S.threads*1.7-i*.1);if(pr<=0)return;const W3=threadPts(I);const n=Math.max(1,Math.floor(28*pr));const pp=W3.slice(0,n+1).map(q=>P(...q));const b=pp[pp.length-1];if(!pp[0]||!b)return;
+  threadLine(pp,I.hue,2*b.s+1,.95);
+  g.globalCompositeOperation='lighter';glow(b.x,b.y,10*b.s+3,'#fff1c2',.8);
+  if(pr>=1){for(let k=0;k<2;k++){const s=(T*.2+i*.137+k*.5)%1;const q=P(...W3[Math.floor(s*28)]);if(q)glow(q.x,q.y,10*q.s+3,I.hue,.9)}
+   if(S.genome>.05)for(let k=0;k<3;k++){const s=1-((T*.28+i*.21+k*.333)%1);const q=P(...W3[Math.floor(s*28)]);if(q)glow(q.x,q.y,12*q.s+3,'#fff1c2',S.genome)}}
+  g.globalCompositeOperation='source-over';
+  if(pr>=1&&S.grades>.02){const m=pp[9];if(m){const t=I.g;const f=Math.round(clamp(16*m.s*1.5,12,16));g.font=`600 ${f}px "IBM Plex Mono"`;const tw=g.measureText('skos:'+t).width;
+   g.globalAlpha=.95*S.grades;g.fillStyle='#f3ead6';g.beginPath();g.roundRect(m.x-tw/2-11,m.y-f*.95,tw+22,f*1.8,4);g.fill();g.strokeStyle=GCOL[t];g.lineWidth=3;g.beginPath();g.moveTo(m.x-tw/2-11,m.y-f*.95);g.lineTo(m.x-tw/2-11,m.y+f*.85);g.stroke();
+   g.setLineDash([3,3]);g.strokeStyle='rgba(27,31,59,.35)';g.lineWidth=1;g.strokeRect(m.x-tw/2-7,m.y-f*.7,tw+14,f*1.3);g.setLineDash([]);
+   g.fillStyle='#1b1f3b';g.textAlign='center';g.textBaseline='middle';g.fillText('skos:'+t,m.x,m.y-f*.05)}}})}
+function drawGaps(){const a0=S.gaps;if(a0<.01)return;
+ GAPS.forEach(({p:[i,j],w},q)=>{const A=ISL[i],Bi=ISL[j];const ya=(A.top??A.y),yb=(Bi.top??Bi.y);const pts=[];const n=60;
+  for(let k=0;k<=n;k++){const t=k/n;const env=Math.sin(t*Math.PI);const wi=Math.floor(t*4),wt=t*4-wi;const w0=w[wi],w1=w[Math.min(4,wi+1)];
+   const loop=Math.sin(t*TAU*6+q)*26*env,loop2=Math.cos(t*TAU*6+q)*22*env;
+   pts.push(P(lerp(A.x,Bi.x,t)+lerp(w0[0],w1[0],wt)*env+loop,lerp(ya,yb,t)+env*70+lerp(w0[1],w1[1],wt)*env+loop2+Math.sin(T*1.4+q+t*5)*6,lerp(A.z,Bi.z,t)+lerp(w0[2],w1[2],wt)*env+loop*.6))}
+  const cut=.35+((q*.17)%.3);const p1=pts.slice(0,Math.floor(n*cut)),p2=pts.slice(Math.floor(n*cut)+4);
+  threadLine(p1,'#e0453a',1.6,a0*.85);threadLine(p2,'#e0453a',1.6,a0*.85);
+  const m=pts[Math.floor(n*.5)];if(m){g.globalCompositeOperation='source-over';g.globalAlpha=a0;g.strokeStyle='#ff8a7e';g.lineWidth=1.4;g.beginPath();for(let a=0;a<TAU*3;a+=.3){const r=(4+a*1.1)*m.s;g.lineTo(m.x+Math.cos(a*2.3)*r,m.y+Math.sin(a*3.1)*r*.8)}g.stroke()}});
+ const c=P(0,90,0);if(c)L(c.x,c.y,'hand-knotted crosswalks · point to point · slipping',`500 ${Math.round(clamp(18*c.s*1.4,12,18))}px "IBM Plex Mono"`,'#ffb3aa',a0*.95)}
+function drawHoops(){const a0=S.clocks;if(a0<.01)return;
+ [[-140,180,.06,'#7fc8ff','CEDS · annual · v14'],[40,220,.16,'#ff7aa8','CTDL · dated releases'],[210,155,.3,'#f2c14e','EDUcore · quarterly']].forEach(([y,R,sp,col,lab],hi)=>{
+  for(const [rr,cl,lw] of [[R+7,'#6b4520',5],[R+7,'#d6a467',3],[R,'#6b4520',4],[R,'#e2b57a',2.4]]){const pts=[];for(let k=0;k<=72;k++){const a=k/72*TAU;pts.push(P(Math.cos(a)*rr,y,Math.sin(a)*rr))}line(pts);g.globalAlpha=a0*.9;g.strokeStyle=cl;g.lineWidth=lw;g.stroke()}
+  const fa0=Math.atan2(Math.cos(cam.yaw),Math.sin(cam.yaw));const clasp=P(Math.cos(fa0)*(R+12),y,Math.sin(fa0)*(R+12));if(clasp){g.globalAlpha=a0;g.fillStyle='#c9a64a';g.fillRect(clasp.x-4*clasp.s-2,clasp.y-9*clasp.s-3,8*clasp.s+4,18*clasp.s+6)}
+  const fr=(T*sp+hi*.3)%1,N=96,M=Math.floor(fr*N);
+  for(let k=0;k<M;k+=2){const a=k/N*TAU,b=(k+1)/N*TAU;seg(P(Math.cos(a)*(R+3.5),y,Math.sin(a)*(R+3.5)),P(Math.cos(b)*(R+3.5),y,Math.sin(b)*(R+3.5)),col,a0,2.6)}
+  const ma=fr*TAU;const m=P(Math.cos(ma)*(R+3.5),y,Math.sin(ma)*(R+3.5)),m2=P(Math.cos(ma+.12)*(R+3.5),y+26,Math.sin(ma+.12)*(R+3.5));if(m&&m2){seg(m,m2,'#e8edf5',a0,2);g.globalCompositeOperation='lighter';glow(m.x,m.y,14*m.s+3,col,a0);g.globalCompositeOperation='source-over'}
+  const fa=fa0-.5;const lp=P(Math.cos(fa)*(R+30),y,Math.sin(fa)*(R+30));if(lp)L(lp.x+8,lp.y,lab,`600 ${Math.round(clamp(19*lp.s*1.3,13,20))}px Fraunces`,mix(col,'#ffffff',.2),a0,'left')})}
+function drawGenome(){const a0=S.genome;if(a0<.01)return;const cy=520+(1-a0)*120,rot=T*.09,tl=.95,ct=Math.cos(tl),st=Math.sin(tl),hx=Math.sin(cam.yaw),hz=Math.cos(cam.yaw);
+ const GP=(r0,a)=>{const r=r0*.86;const lx=Math.cos(a)*r,ly=Math.sin(a)*r;return P(lx*B.rx+ly*hx*ct,cy+ly*st,lx*B.rz+ly*hz*ct)};
+ g.globalCompositeOperation='lighter';
+ for(const s of SEEDS){const p=GP(s.r,s.a+rot);if(p)glow(p.x,p.y,5*p.s+1,'#f3e8cf',.5*a0)}
+ g.globalCompositeOperation='source-over';
+ let wi=0;
+ for(let arm=0;arm<3;arm++){const col=['#f2c14e','#ff7aa8','#b99cff'][arm];const pts=[],knots=[];
+  for(let k=0;k<=90;k++){const t=k/90,r=8+t*215,a=arm*TAU/3+t*TAU*1.5+rot;const p=GP(r,a);pts.push(p);if(k%10===5&&p)knots.push(p)}
+  threadLine(pts.map(p=>p&&{x:p.x,y:p.y}),col,2*a0+.5,a0);
+  for(const p of knots){g.globalCompositeOperation='lighter';glow(p.x,p.y,16*p.s+3,col,a0);g.globalCompositeOperation='source-over';g.globalAlpha=a0;g.fillStyle=mix(col,'#ffffff',.4);g.beginPath();g.arc(p.x,p.y,3.2*p.s+1.5,0,TAU);g.fill();
+   if(wi%3===1&&wi<27){L(p.x,p.y-14*p.s-9,GENOME_WORDS[(wi-1)/3],`500 ${Math.round(clamp(17*p.s*1.4,12,18))}px Figtree`,'#fff1cf',a0*.95)}wi++}}
+ const c=P(0,cy,0),bot=P(0,NTOP+10,0);if(c){g.globalCompositeOperation='lighter';glow(c.x,c.y,300*c.s*a0,'#f2c14e',.16*a0);g.globalCompositeOperation='source-over';L(c.x,c.y-225*c.s*st-30,'CSGA · skills genome',`600 ${Math.round(clamp(30*c.s*1.4,16,32))}px Fraunces`,'#ffe3a1',a0)}
+ if(c&&bot){const pts=[];for(let k=0;k<=20;k++){const t=k/20;pts.push({x:lerp(c.x,bot.x,t)+Math.sin(t*TAU*1.5+T*2)*8*Math.sin(t*Math.PI),y:lerp(c.y,bot.y,t)})}threadLine(pts,'#f2c14e',2.4,a0);
+  g.globalCompositeOperation='lighter';for(let k=0;k<4;k++){const s=(T*.35+k/4)%1;const q=pts[Math.floor(s*20)];glow(q.x,q.y,10*c.s+3,'#fff1c2',a0)}g.globalCompositeOperation='source-over'}}
+const SETUP=`Before you start: in Claude, add the EDUcore MCP server as a connector (access guide: educore.dev/explore/access-guide). Then paste the messages below one at a time. The people, courses and companies are sample data; the standards, element names and EDUcore tool calls are real. Occupations are keyed by O*NET-SOC codes. O*NET content and a JEDx server are optional: each message says what to do if Claude can't reach them.`;
+const SNIP=[
+[
+`I'm a hiring manager. Keep this job posting for the rest of the chat.
+
+JOB POSTING (sample) — Data Analyst II, Riverbend Health Analytics
+- Clean, join and validate data from SQL databases and spreadsheets
+- Build dashboards that track clinic wait times and readmissions
+- Use descriptive statistics and basic regression to explain trends
+- Present findings to non-technical clinic managers
+- Follow HIPAA privacy rules when handling patient data
+Requires: 2+ years of analysis work, and a certificate or degree in data analytics, statistics or a related field.
+
+(Optional: if a JEDx server is connected, load the posting from it instead.)`,
+`Use the EDUcore MCP server to turn this posting into a CASE 1.1 taxonomy.
+1. Call standards_element for "CFDocumentDType" and "CFItemDType" (standard: CASE) and use only the fields they define.
+2. Call standards_mappings for "CFItemType" and tell me which CEDS hub term it maps to, with the relation and confidence.
+3. Return one CFDocument for the job and one CFItem per requirement as JSON. Give each CFItem a humanCodingScheme: DA2-1, DA2-2, and so on.
+4. Tag the job with its closest O*NET-SOC code (the SOC code is the key CTDL, O*NET and JEDx all share).`,
+`Three applicants have applied (sample data). Keep each résumé separate.
+
+APPLICANT A — Maya Torres
+- 3 yrs Data Analyst, county health department: built dashboards on ER wait times; writes SQL daily
+- B.S. Statistics
+- Data Analytics certificate (issued as an Open Badge)
+- Presented monthly findings to hospital administrators
+
+APPLICANT B — Sam Okafor
+- 2 yrs Reporting Specialist, insurance company: Excel and Power Query reports
+- Associate degree, Business
+- Completed a "SQL Fundamentals" bootcamp (badge)
+
+APPLICANT C — Priya Nair
+- 1 yr Research Assistant, university lab: cleaned survey data in R
+- B.A. Psychology, coursework in statistics
+- No healthcare experience`,
+`Load all three résumés. For each applicant, list every claim the résumé makes (experience, degree, certificate, skill) and say what evidence backs it: an issued credential or badge, a job, or the applicant's own statement only.`,
+`Express each résumé as CLR 2.0 claims against the job's CASE items.
+1. Call standards_element for "Achievement" and "Alignment" (standard: CLR).
+2. Call standards_search for "Alignment targetType" (standard: CLR, mode: keyword) and confirm that targetType allows the value "CFItem", so a CLR claim can point straight at a CASE item.
+3. For each applicant, return a ClrCredential with one Achievement per claim, each with an Alignment { "targetType": "CFItem", "targetCode": "DA2-…" }.
+4. Mark a claim "self-reported" when no credential or job backs it.`,
+`Score every applicant against every CFItem with this rubric:
+- approaches: related experience, no direct evidence
+- meets: direct evidence in the résumé
+- exceeds: direct evidence plus a credential or result beyond the requirement
+Then:
+1. Rank the applicants.
+2. For each one, give a map (CFItems met or exceeded) and a gap list (CFItems only approached or missing).
+3. Cite the CASE, CLR and CEDS elements you used by their EDUcore uri.`
+],
+[
+`I'm a student. Keep my transcript for the rest of the chat (sample data).
+
+Jordan Lee — Lincoln Community College
+- MATH 140 Statistics I ............ A
+- CIS 110 Intro to Programming (Python) .. A-
+- ECON 201 Microeconomics ........... B+
+- ENG 102 Technical Writing ......... A
+- BIO 110 Biology I ................. C+`,
+`Map each of my courses to competency statements.
+1. Use the EDUcore MCP server: call standards_element with stableId "ceasn:Competency" and use its CTDL-ASN fields (competencyText, competencyLabel, isPartOf).
+2. For each course, write 2–3 competency statements from its title and typical published outcomes, as ceasn:Competency objects in one ceasn:CompetencyFramework.
+3. If a CASE Global Network or GoldSeam-type service is connected, reuse its published statements instead and say which ones you reused.`,
+`I'm interested in careers that use data. Suggest three occupations and give each its O*NET-SOC code (for example 15-2051.00 Data Scientists).
+1. Call standards_element with stableId "ceterms:Occupation" and stableId "ceterms:OccupationClassification" (CTDL), and describe each occupation as a ceterms:Occupation coded with its O*NET-SOC code.
+2. For each occupation, list its top O*NET skills, knowledge areas and tasks. If you can reach O*NET (O*NET OnLine or O*NET Web Services), use it; otherwise use what you know of O*NET and say so.
+3. Optional: if a JEDx server is connected, add a real job posting for each code.`,
+`Turn my transcript into CASE 1.1 objects: one CFDocument "Jordan Lee — completed courses", one CFItem per competency statement, and a CFAssociation (isChildOf) from each statement to its course.
+Check the fields with standards_element for "CFItemDType" and "CFAssociationDType" (standard: CASE).
+Then match my CFItems to the three occupations' O*NET skills and tasks, and rank the occupations by how many of my strongest courses (A or A-) they draw on.`,
+`For my top occupation, find existing course-to-credential matches.
+1. Call standards_element with stableId "ceterms:Course" (CTDL) and show how Credential Engine links a course or credential to an occupation.
+2. If you can reach the Credential Engine Registry, search for credentials tied to my top occupation's O*NET-SOC code. If not, show the query you would run.
+3. Show which of my courses each credential builds on.`
+],
+[
+`We're Northfield Online (sample data). Keep this part of our catalog, in simplified CTDL, for the rest of the chat.
+
+[
+ {"@type":"ceterms:BachelorDegree","ceterms:name":"B.S. Data Analytics",
+  "ceterms:hasPart":["DATA101","STAT110","DATA220","DATA310","DATA400"]},
+ {"@type":"ceterms:Course","ceterms:codedNotation":"DATA101","ceterms:name":"Foundations of Data",
+  "ceterms:description":"Spreadsheets, data types, cleaning and joining tables."},
+ {"@type":"ceterms:Course","ceterms:codedNotation":"STAT110","ceterms:name":"Applied Statistics",
+  "ceterms:description":"Descriptive statistics, sampling, hypothesis tests."},
+ {"@type":"ceterms:Course","ceterms:codedNotation":"DATA220","ceterms:name":"SQL for Analysts",
+  "ceterms:description":"Querying relational databases; joins; aggregation."},
+ {"@type":"ceterms:Course","ceterms:codedNotation":"DATA310","ceterms:name":"Regression and Forecasting",
+  "ceterms:description":"Linear and logistic regression; time-series basics.","prerequisites":["STAT110","DATA220"]},
+ {"@type":"ceterms:Course","ceterms:codedNotation":"DATA400","ceterms:name":"Analytics Capstone",
+  "ceterms:description":"A full analysis project for a real client.","prerequisites":["DATA310"]}
+]`,
+`Read the outcomes in each course description. Where a course has none, extrapolate 2–3.
+Express them two ways so we can compare:
+a) CASE 1.1: one CFDocument for the degree and one CFItem per outcome (check standards_element for "CFItemDType", standard: CASE).
+b) CTDL-ASN: one ceasn:CompetencyFramework with ceasn:Competency items (check standards_element with stableId "ceasn:Competency").
+Mark each outcome "published" or "extrapolated".`,
+`Define our career group "Data careers" as three CTDL Occupations, keyed by O*NET-SOC code:
+- Data Scientists — 15-2051.00
+- Statisticians — 15-2041.00
+- Operations Research Analysts — 15-2031.00
+1. Code them with standards_element for stableId "ceterms:OccupationClassification" (CTDL).
+2. Pull each occupation's O*NET skills, knowledge and tasks. If you can reach O*NET, use it; otherwise use what you know of O*NET and say so.
+3. Turn those into the CASE statements (CFItems) the group requires, merging duplicates across the three occupations, and note which O*NET element each statement came from.
+4. Optional: if a JEDx server is connected, check the statements against a few real job postings for these codes.`,
+`Compare our catalog outcomes to the career group's CASE statements.
+Return a table: CASE statement | covering course(s) | coverage (full, partial or none).
+List every statement that no course covers as a catalog gap.`,
+`A student has submitted prior learning (sample data):
+- Community college transcript: Statistics I, grade A
+- Employer training: "Excel and Power Query for Reporting", 24 hours, completed
+- Open Badge: "SQL Fundamentals", issued by a bootcamp
+Convert these into CLR 2.0 claims. Call standards_element for "Achievement" and "Alignment" (standard: CLR).
+Align each claim to our outcomes: use targetType "CFItem" for a CASE item or "ceasn:Competency" for a CTDL-ASN competency. CLR allows both.`,
+`Compare the student's CLR claims to the career group's CASE statements with the rubric approaches / meets / exceeds.
+Give each judgement a confidence from 0 to 1 and name the evidence it rests on.`,
+`Recommend a course sequence for this student.
+- Waive any course whose CASE statements the student meets or exceeds with confidence 0.85 or higher.
+- Order the remaining courses by their prerequisites.
+- Show what the student saves (courses and credit hours) and cite the EDUcore elements you relied on by uri.`
+]];
+const DOCU='https://example.org/case/riverbend/DA2';
+const CEDS_STMT='https://w3id.org/EDUcore/CEDStandards/hub/14.0.0.0/a35d43966f2218a52bc9df622aaaeb360834bf28d0ab40a9efab9f60ca833e5a';
+const CLR_CTX=['https://www.w3.org/ns/credentials/v2','https://purl.imsglobal.org/spec/clr/v2p0/context-2.0.1.json'];
+const ref=(t,c)=>({title:t,identifier:c,uri:`${DOCU}/items/${c}`});
+const JSONS=[
+[
+ null,
+ {t:'What step 2 returns: a CASE CFDocument + CFItems',o:{
+  CFDocument:{identifier:'5e1f2c9a-0d4b-4c51-9a3e-da2000000000',uri:DOCU,creator:'Riverbend Health Analytics',title:'Data Analyst II — job requirements',frameworkType:'Job requirements',adoptionStatus:'Draft',language:'en',lastChangeDateTime:'2026-11-30T00:00:00Z'},
+  CFItems:[
+   {identifier:'DA2-1',uri:`${DOCU}/items/DA2-1`,humanCodingScheme:'DA2-1',CFItemType:'Competency',fullStatement:'Clean, join and validate data from SQL databases and spreadsheets.',CFDocumentURI:{title:'Data Analyst II — job requirements',identifier:'5e1f2c9a-…',uri:DOCU}},
+   {identifier:'DA2-2',humanCodingScheme:'DA2-2',CFItemType:'Competency',fullStatement:'Build dashboards that track clinic wait times and readmissions.'},
+   {identifier:'DA2-3',humanCodingScheme:'DA2-3',CFItemType:'Competency',fullStatement:'Use descriptive statistics and basic regression to explain trends.'},
+   {identifier:'DA2-4',humanCodingScheme:'DA2-4',CFItemType:'Competency',fullStatement:'Present findings to non-technical clinic managers.'},
+   {identifier:'DA2-5',humanCodingScheme:'DA2-5',CFItemType:'Competency',fullStatement:'Follow HIPAA privacy rules when handling patient data.'}],
+  educoreLookup:{'CASE CFItemType → CEDS P000691 Competency Definition Type':'closeMatch · 0.9','CASE fullStatement → CEDS P000690 Competency Definition Statement':'exactMatch · 0.9'},
+  occupation:{'O*NET-SOC':'15-2051.01',title:'Business Intelligence Analysts'}}},
+ null,
+ {t:'What step 4 returns: every claim and what backs it',o:[
+  {applicant:'A · Maya Torres',claims:[
+   {claim:'Builds dashboards (ER wait times)',evidence:'job · county health department, 3 yrs'},
+   {claim:'Writes SQL daily',evidence:'job · county health department'},
+   {claim:'B.S. Statistics',evidence:'degree'},
+   {claim:'Data Analytics certificate',evidence:'Open Badge (issued)'},
+   {claim:'Presents to administrators',evidence:'job · monthly briefings'}]},
+  {applicant:'B · Sam Okafor',claims:[
+   {claim:'Excel and Power Query reporting',evidence:'job · insurance, 2 yrs'},
+   {claim:'SQL fundamentals',evidence:'bootcamp badge (issued)'},
+   {claim:'Associate degree, Business',evidence:'degree'}]},
+  {applicant:'C · Priya Nair',claims:[
+   {claim:'Cleans survey data in R',evidence:'job · research assistant, 1 yr'},
+   {claim:'Statistics coursework',evidence:'self-reported'}]}]},
+ {t:'What step 5 returns: Maya’s claims as a CLR 2.0 credential',o:{
+  '@context':CLR_CTX,type:['VerifiableCredential','ClrCredential'],
+  name:'Maya Torres — claims against Data Analyst II',
+  description:'Generated by a screening system from a résumé. Claims, not verified credentials.',
+  issuer:{id:'https://example.org/issuers/riverbend-screening',type:['Profile'],name:'Riverbend screening (sample)'},
+  validFrom:'2026-11-30T00:00:00Z',
+  credentialSubject:{type:['ClrSubject'],achievement:[
+   {id:'urn:uuid:3b0a…01',type:['Achievement'],achievementType:'Competency',name:'Builds operational dashboards',description:'3 yrs of ER wait-time dashboards, county health department',
+    alignment:[{type:['Alignment'],targetType:'CFItem',targetCode:'DA2-2',targetName:'Build dashboards that track clinic wait times and readmissions.',targetUrl:`${DOCU}/items/DA2-2`,targetFramework:'Data Analyst II — job requirements'}]},
+   {id:'urn:uuid:3b0a…02',type:['Achievement'],achievementType:'Degree',name:'B.S. Statistics',
+    alignment:[{type:['Alignment'],targetType:'CFItem',targetCode:'DA2-3',targetName:'Use descriptive statistics and basic regression to explain trends.',targetUrl:`${DOCU}/items/DA2-3`}]}]},
+  evidence:[{type:['Evidence'],name:'Data Analytics certificate',description:'Open Badge presented with the application'}]}},
+ {t:'What step 6 returns: ranking, map and gaps',o:{
+  posting:DOCU,rubric:['approaches','meets','exceeds'],
+  ranking:[
+   {rank:1,applicant:'A · Maya Torres',scores:{'DA2-1':'meets','DA2-2':'exceeds','DA2-3':'meets','DA2-4':'meets','DA2-5':'approaches'},map:['DA2-1','DA2-2','DA2-3','DA2-4'],gaps:['DA2-5 · no direct HIPAA evidence']},
+   {rank:2,applicant:'B · Sam Okafor',scores:{'DA2-1':'meets','DA2-2':'approaches','DA2-3':'approaches','DA2-4':'meets','DA2-5':'gap'},map:['DA2-1','DA2-4'],gaps:['DA2-2','DA2-3','DA2-5']},
+   {rank:3,applicant:'C · Priya Nair',scores:{'DA2-1':'meets','DA2-2':'gap','DA2-3':'approaches','DA2-4':'approaches','DA2-5':'gap'},map:['DA2-1'],gaps:['DA2-2','DA2-3','DA2-4','DA2-5']}],
+  citations:['https://w3id.org/EDUcore/CASE/1.1/case:CFItemDType','https://w3id.org/EDUcore/CLR/2.0/clr:Alignment/targetType/enum/CFItem',CEDS_STMT]}}
+],
+[
+ {t:'The transcript as structured input',o:{student:'Jordan Lee',institution:'Lincoln Community College',courses:[
+  {code:'MATH 140',title:'Statistics I',grade:'A'},{code:'CIS 110',title:'Intro to Programming (Python)',grade:'A-'},
+  {code:'ECON 201',title:'Microeconomics',grade:'B+'},{code:'ENG 102',title:'Technical Writing',grade:'A'},{code:'BIO 110',title:'Biology I',grade:'C+'}]}},
+ {t:'What step 2 returns: CTDL-ASN competencies',o:{'@context':'https://credreg.net/ctdlasn/schema/context/json','@graph':[
+  {'@id':'_:fw','@type':'ceasn:CompetencyFramework','ceasn:name':{'en-US':'Jordan Lee — course competencies'}},
+  {'@type':'ceasn:Competency','ceasn:codedNotation':'MATH140-1','ceasn:competencyLabel':{'en-US':'Descriptive statistics'},'ceasn:competencyText':{'en-US':'Summarize a data set with measures of center and spread, and interpret them.'},'ceasn:isPartOf':'_:fw'},
+  {'@type':'ceasn:Competency','ceasn:codedNotation':'MATH140-2','ceasn:competencyLabel':{'en-US':'Hypothesis testing'},'ceasn:competencyText':{'en-US':'Choose and run a basic hypothesis test and state its conclusion.'},'ceasn:isPartOf':'_:fw'},
+  {'@type':'ceasn:Competency','ceasn:codedNotation':'CIS110-1','ceasn:competencyLabel':{'en-US':'Programming fundamentals'},'ceasn:competencyText':{'en-US':'Write Python programs that use variables, loops, functions and lists.'},'ceasn:isPartOf':'_:fw'}]}},
+ {t:'What step 3 returns: occupations keyed by O*NET-SOC',o:[
+  {'@type':'ceterms:Occupation','ceterms:name':{'en-US':'Data Scientists'},'ceterms:occupationType':[{'@type':'ceterms:CredentialAlignmentObject','ceterms:frameworkName':{'en-US':'O*NET-SOC'},'ceterms:codedNotation':'15-2051.00','ceterms:targetNodeName':{'en-US':'Data Scientists'}}],
+   onet:{skills:['Mathematics','Programming','Critical Thinking'],tasks:['Apply statistical methods to large data sets','Present results to stakeholders'],source:'O*NET (flag if from Claude’s own knowledge)'}},
+  {'@type':'ceterms:Occupation','ceterms:name':{'en-US':'Business Intelligence Analysts'},'ceterms:occupationType':[{'@type':'ceterms:CredentialAlignmentObject','ceterms:frameworkName':{'en-US':'O*NET-SOC'},'ceterms:codedNotation':'15-2051.01'}]},
+  {'@type':'ceterms:Occupation','ceterms:name':{'en-US':'Software Developers'},'ceterms:occupationType':[{'@type':'ceterms:CredentialAlignmentObject','ceterms:frameworkName':{'en-US':'O*NET-SOC'},'ceterms:codedNotation':'15-1252.00'}]},
+  {jedx:'optional · add real postings per code if a JEDx server is connected'}]},
+ {t:'What step 4 returns: the transcript as CASE objects',o:{
+  CFDocument:{identifier:'jl-courses',title:'Jordan Lee — completed courses',creator:'Jordan Lee',frameworkType:'Learner record'},
+  CFItems:[{identifier:'MATH140',humanCodingScheme:'MATH 140',CFItemType:'Course',fullStatement:'Statistics I (grade A)'},
+   {identifier:'MATH140-1',humanCodingScheme:'MATH140-1',CFItemType:'Competency',fullStatement:'Summarize a data set with measures of center and spread, and interpret them.'}],
+  CFAssociations:[{identifier:'a-1',associationType:'isChildOf',originNodeURI:{title:'MATH140-1',identifier:'MATH140-1',uri:'https://example.org/case/jl/MATH140-1'},destinationNodeURI:{title:'MATH 140',identifier:'MATH140',uri:'https://example.org/case/jl/MATH140'}}],
+  occupationMatch:[{'O*NET-SOC':'15-2051.00',title:'Data Scientists',matchedItems:5,strongCourses:['MATH 140','CIS 110']},{'O*NET-SOC':'15-2051.01',title:'Business Intelligence Analysts',matchedItems:4,strongCourses:['MATH 140','ENG 102']},{'O*NET-SOC':'15-1252.00',title:'Software Developers',matchedItems:2,strongCourses:['CIS 110']}]}},
+ {t:'What step 5 returns: credential matches (illustrative)',o:{
+  query:{source:'Credential Engine Registry',filter:{'ceterms:occupationType · ceterms:codedNotation':'15-2051.00'}},
+  results:[{'@type':'ceterms:Certificate','ceterms:name':{'en-US':'Data Analytics Certificate (sample)'},buildsOn:['MATH 140','CIS 110']},
+   {'@type':'ceterms:AssociateDegree','ceterms:name':{'en-US':'A.S. Data Science (sample)'},buildsOn:['MATH 140','CIS 110','ENG 102']}],
+  educoreElement:'https://w3id.org/EDUcore/CTDL/Release%2020260927/ceterms:Course'}}
+],
+[
+ null,
+ {t:'What step 2 returns: one outcome, two formats, and what EDUcore knows',o:{
+  CASE:{CFItem:{identifier:'DATA101-1',humanCodingScheme:'DATA101-1',CFItemType:'Learning outcome',fullStatement:'Clean and join tables from multiple sources.',notes:'published'}},
+  'CTDL-ASN':{'@type':'ceasn:Competency','ceasn:codedNotation':'DATA101-1','ceasn:competencyText':{'en-US':'Clean and join tables from multiple sources.'},'ceasn:comment':{'en-US':'published'}},
+  educore:{'CASE fullStatement → CEDS P000690 Competency Definition Statement':'exactMatch · 0.9','CASE fullStatement → CTDL ceterms:statementText':'closeMatch · 0.7','CTDL-ASN ceasn:competencyText':'not mapped yet (neverOffered)'}}},
+ {t:'What step 3 returns: the career group and what it requires',o:{
+  careerGroup:'Data careers',occupations:[
+   {'@type':'ceterms:Occupation','ceterms:name':{'en-US':'Data Scientists'},'O*NET-SOC':'15-2051.00'},
+   {'@type':'ceterms:Occupation','ceterms:name':{'en-US':'Statisticians'},'O*NET-SOC':'15-2041.00'},
+   {'@type':'ceterms:Occupation','ceterms:name':{'en-US':'Operations Research Analysts'},'O*NET-SOC':'15-2031.00'}],
+  requiredCFItems:[
+   {humanCodingScheme:'DC-1',fullStatement:'Clean and join data from multiple sources.',from:'O*NET skill · Programming'},
+   {humanCodingScheme:'DC-2',fullStatement:'Apply statistical tests and regression models.',from:'O*NET skill · Mathematics'},
+   {humanCodingScheme:'DC-3',fullStatement:'Communicate model results to non-technical audiences.',from:'O*NET task'},
+   {humanCodingScheme:'DC-4',fullStatement:'Apply data privacy and ethics rules.',from:'O*NET knowledge · Law and Government'}]}},
+ {t:'What step 4 returns: coverage and catalog gaps',o:{coverage:[
+  {item:'DC-1',courses:['DATA101','DATA220'],coverage:'full'},
+  {item:'DC-2',courses:['STAT110','DATA310'],coverage:'full'},
+  {item:'DC-3',courses:['DATA400'],coverage:'partial'},
+  {item:'DC-4',courses:[],coverage:'none'}],gaps:['DC-4 · Apply data privacy and ethics rules']}},
+ {t:'What step 5 returns: prior learning as CLR claims',o:{
+  '@context':CLR_CTX,type:['VerifiableCredential','ClrCredential'],name:'Prior learning — Alex Rivera (sample)',
+  issuer:{id:'https://example.org/issuers/northfield',type:['Profile'],name:'Northfield Online (sample)'},validFrom:'2026-11-30T00:00:00Z',
+  credentialSubject:{type:['ClrSubject'],achievement:[
+   {type:['Achievement'],achievementType:'Course',name:'Statistics I (grade A)',alignment:[{type:['Alignment'],targetType:'CFItem',targetCode:'DC-2',targetName:'Apply statistical tests and regression models.'}]},
+   {type:['Achievement'],achievementType:'Badge',name:'SQL Fundamentals',alignment:[{type:['Alignment'],targetType:'ceasn:Competency',targetCode:'DATA220-1',targetName:'Write SQL queries with joins and aggregation.'}]},
+   {type:['Achievement'],achievementType:'Certificate',name:'Excel and Power Query for Reporting (24 hrs)',alignment:[{type:['Alignment'],targetType:'CFItem',targetCode:'DC-1',targetName:'Clean and join data from multiple sources.'}]}]}}},
+ {t:'What step 6 returns: rubric judgements',o:[
+  {item:'DC-1',judgement:'meets',confidence:0.88,evidence:['Excel and Power Query (24 hrs)','SQL Fundamentals badge']},
+  {item:'DC-2',judgement:'meets',confidence:0.91,evidence:['Statistics I, grade A']},
+  {item:'DC-3',judgement:'approaches',confidence:0.55,evidence:[]},
+  {item:'DC-4',judgement:'approaches',confidence:0.4,evidence:[]}]},
+ {t:'What step 7 returns: the recommended sequence',o:{
+  waived:[{course:'DATA101',because:'DC-1 meets · 0.88'},{course:'STAT110',because:'DC-2 meets · 0.91'}],
+  sequence:['DATA220','DATA310','DATA400'],threshold:0.85,saves:{courses:2,creditHours:6}}}
+]];
+function jhl(o){return esc(JSON.stringify(o,null,2)).replace(/(&quot;(?:[^&]|&(?!quot;))*?&quot;)(\s*:)?|\b(-?\d+(?:\.\d+)?)\b|\b(true|false|null)\b/g,(m,str,colon,num,lit)=>str?(colon?`<i class="k">${str}</i>${colon}`:`<i class="s">${str}</i>`):num?`<i class="n">${num}</i>`:`<i class="n">${lit}</i>`)}
+
+function wholeChat(i){return `${SETUP}\n\n`+SNIP[i].map((t,k)=>`── Message ${k+1} · ${UC[i].steps[k].h} ──\n${t}`).join('\n\n')}
+
+function cr(p0,p1,p2,p3,t){const t2=t*t,t3=t2*t;return p1.map((_,k)=>.5*(2*p1[k]+(-p0[k]+p2[k])*t+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t3))}
+function probeAt(u,pts){const n=pts.length-1;const f=clamp(u,0,.9999)*n,i=Math.floor(f),t=f-i;return cr(pts[Math.max(0,i-1)],pts[i],pts[i+1],pts[Math.min(n,i+2)],t)}
+let probeT0=0,uc=-1,ust=0;
+const th0=()=>{const y=CH.find(c=>c.uc).cam.yaw;return Math.atan2(Math.cos(y),Math.sin(y))};
+function docPos(d){const t=th0()+d.a;return[Math.cos(t)*600,600+((d.i??0)%2)*55,Math.sin(t)*700]}
+function K(k){const U=UC[uc];const I=ISL.find(i=>i.id===k);if(I)return[I.x,(I.top??I.y)+40,I.z];
+ if(k==='eye')return[0,NTOP-20,0];if(k==='ctdl')return hw(46,1);if(k==='genome')return[0,520,0];
+ if(k==='far'){const t=th0()+.1;return[Math.cos(t)*1500,700,Math.sin(t)*1500]}
+ const d=U.docs.find(d=>d.k===k);return d?docPos(d):[0,0,0]}
+function stepPts(st){const p=st.path.map(K);return p.length===2?[p[0],p[0].map((v,i)=>lerp(v,p[1][i],.5)+(i===1?80:0)),p[1]]:p}
+function drawDoc(d,hi,a0,col){const q=P(...docPos(d));if(!q)return;const w=clamp(230*q.s,130,240),h=w*.4,x=q.x-w/2,y=q.y-h/2,rot=(d.a*.05);
+ g.save();g.translate(q.x,q.y);g.rotate(rot);g.translate(-q.x,-q.y);
+ if(hi){g.globalCompositeOperation='lighter';glow(q.x,q.y,w*.9,col,.45*a0*(.7+.3*Math.sin(T*3)));g.globalCompositeOperation='source-over'}
+ g.globalAlpha=a0*.5;g.fillStyle='#000';g.fillRect(x+4,y+6,w,h);
+ g.globalAlpha=a0;g.fillStyle='#f3ead6';g.fillRect(x,y,w,h);g.fillStyle=col;g.fillRect(x,y,w,5);
+ g.setLineDash([4,3]);g.strokeStyle='rgba(27,31,59,.3)';g.lineWidth=1;g.strokeRect(x+5,y+9,w-10,h-14);g.setLineDash([]);
+ g.textAlign='left';g.textBaseline='alphabetic';g.fillStyle='#1b1f3b';g.font=`600 ${Math.round(w*.085)}px Fraunces`;g.fillText(d.t,x+12,y+h*.52);
+ g.fillStyle='#6a5a3c';g.font=`500 ${Math.round(clamp(w*.052,10,13))}px "IBM Plex Mono"`;g.fillText(d.s,x+12,y+h*.8);
+ const pg=g.createRadialGradient(q.x-2,y-2,0,q.x,y,7);pg.addColorStop(0,'#ff9b8f');pg.addColorStop(1,'#8e1d16');g.fillStyle=pg;g.beginPath();g.arc(q.x,y,6,0,TAU);g.fill();
+ g.restore();g.globalAlpha=1}
+function sampleLine(pts,n){const o=[];for(let k=0;k<=n;k++)o.push(P(...probeAt(k/n,pts)));return o}
+function drawUC(){const a0=S.probe;if(a0<.01||uc<0||!CH[ch].uc)return;const U=UC[uc],st=U.steps[ust];
+ // completed steps: faint stitched threads
+ for(let k=0;k<ust;k++){g.setLineDash([7,6]);threadLine(sampleLine(stepPts(U.steps[k]),50),U.col,1.6,a0*.45);g.setLineDash([])}
+ U.docs.forEach(d=>{if((d.from||0)<=ust)drawDoc(d,st.path.includes(d.k),a0,U.col)});
+ const pts=stepPts(st);const dur=2.6+pts.length*1.1;const tt=(T-probeT0)%(dur+1.4);const u=clamp(tt/dur);const e=ease(u);
+ const tr=[];for(let k=90;k>=0;k--){tr.push(P(...probeAt(Math.max(0,e-k*.006),pts)))}
+ g.setLineDash([9,6]);threadLine(tr,U.col,2.6,a0);g.setLineDash([]);
+ const h=P(...probeAt(e,pts)),n2=P(...probeAt(Math.min(1,e+.01),pts)),pv=P(...probeAt(Math.max(0,e-.01),pts));
+ if(h&&n2&&pv){const dx=n2.x-pv.x,dy=n2.y-pv.y,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,L1=34*h.s+10;
+  g.globalCompositeOperation='lighter';glow(h.x,h.y,30*h.s+6,'#cfe6ff',a0*.8);g.globalCompositeOperation='source-over';
+  g.globalAlpha=a0;g.lineCap='round';g.strokeStyle='#2d3340';g.lineWidth=4.5*h.s+1.5;g.beginPath();g.moveTo(h.x-ux*L1,h.y-uy*L1);g.lineTo(h.x+ux*L1*.7,h.y+uy*L1*.7);g.stroke();
+  g.strokeStyle='#eef2f8';g.lineWidth=2.6*h.s+1;g.stroke();g.globalAlpha=1}
+ // highlight every stop on the path
+ st.path.forEach(k=>{if(k==='far')return;const q=P(...K(k));if(q){g.globalCompositeOperation='lighter';glow(q.x,q.y,46*q.s+10,U.col,a0*.55*(.6+.4*Math.sin(T*3)));g.globalCompositeOperation='source-over'}});
+ if(st.gap){const q=P(...K('case'));if(q){g.globalAlpha=a0;g.strokeStyle='#ff6a5c';g.lineWidth=1.6;for(const o of [-1,1]){const cx=q.x+o*60*q.s,cy=q.y+30*q.s;g.beginPath();for(let a=0;a<TAU*3;a+=.3){const r=(4+a*1.1)*q.s;g.lineTo(cx+Math.cos(a*2.3)*r,cy+Math.sin(a*3.1)*r*.8)}g.stroke()}
+  L(q.x,q.y+62*q.s+10,'gaps flagged',`600 ${Math.round(clamp(17*q.s*1.4,12,17))}px "IBM Plex Mono"`,'#ffb3aa',a0)}}
+ if(st.tag&&u>.75){const q=P(...K(st.tag[0]));if(q)L(q.x,q.y-56*q.s-14,st.tag[1],`600 ${Math.round(clamp(19*q.s*1.4,13,19))}px "IBM Plex Mono"`,mix(U.col,'#ffffff',.35),a0*clamp((u-.75)*5))}
+}
+function drawVortex(dt){if(warpA<.01)return;const maxR=Math.hypot(W,H)*.62;g.lineCap='round';
+ for(const s of VX){s.r-=warpV*dt*(.25+s.r)*.55;if(s.r<=.01){s.r=1;s.a=rand()*TAU}
+  g.beginPath();for(let k=0;k<=14;k++){const rr=(s.r+k*.016),a=s.a+rr*6.2+T*1.4;const x=warpC.x+Math.cos(a)*rr*maxR,y=warpC.y+Math.sin(a)*rr*maxR*.92;k?g.lineTo(x,y):g.moveTo(x,y)}
+  g.globalAlpha=warpA*clamp(s.r*3)*.95;g.strokeStyle=s.c;g.lineWidth=s.w*(.4+s.r*2.4);g.stroke()}
+ g.globalCompositeOperation='lighter';glow(warpC.x,warpC.y,Math.max(W,H)*.22,'#f2c14e',warpA*.35);glow(warpC.x,warpC.y,60,'#ffffff',warpA*.8);g.globalCompositeOperation='source-over'}
+
+function render(dt){
+ CXF+=(((CH[ch].uc&&uc>=0&&W>900)?.4:.5)-CXF)*Math.min(1,dt*2);setBasis();labels=[];hoverCheck();
+ g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='#04061a';g.fillRect(0,0,W,H);
+ if(worldA>0){
+  g.drawImage(bg,0,0,W,H);
+  // loom floor: warp and weft
+  for(let d=0;d<2;d++)for(let k=-13;k<=13;k++){const v=k*100;const pts=[];for(let s=0;s<=10;s++){const u=-1300+s*260;pts.push(d?P(v,-330,u):P(u,-330,v))}
+   g.globalAlpha=.1;g.strokeStyle=d?'#f3e8cf':'#9fb3ff';g.lineWidth=1;line(pts);g.stroke()}
+  // drifting fibers
+  g.lineCap='round';
+  for(const p of FIB){p.y+=p.v*dt;if(p.y>720)p.y=-300;const q=P(p.x+Math.sin(T*.4+p.ph)*30,p.y,p.z);if(!q)continue;const l=p.l*q.s*2+2,a=T*p.sp+p.ph;
+   g.globalAlpha=.5;g.strokeStyle=p.c;g.lineWidth=Math.max(.6,1.2*q.s);g.beginPath();g.moveTo(q.x-Math.cos(a)*l,q.y-Math.sin(a)*l);g.quadraticCurveTo(q.x+Math.sin(a)*l*.6,q.y-Math.cos(a)*l*.6,q.x+Math.cos(a)*l,q.y+Math.sin(a)*l);g.stroke()}
+  const items=ISL.map(I=>{const q=P(I.x,I.y,I.z);return{z:q?q.z:-1,f:()=>drawSpool(I),I}});
+  const rk=items.filter(o=>o.z>0).sort((a,b)=>a.z-b.z);rk.forEach((o,i)=>o.I.rank=i);
+  const hq=P(0,0,0);items.push({z:hq?hq.z:0,f:()=>{drawHoopsBack();drawHelix();}});
+  items.sort((a,b)=>b.z-a.z).forEach(o=>o.f());
+  drawHoops();drawGenome();drawThreads();drawGaps();drawUC();
+  g.globalCompositeOperation='source-over';
+  g.textBaseline='middle';g.shadowColor='rgba(2,3,14,.95)';g.shadowBlur=8;
+  for(const l of labels){g.globalAlpha=clamp(l.a);g.font=l.f;g.fillStyle=l.c;g.textAlign=l.al;g.fillText(l.t,l.x,l.y)}
+  g.shadowBlur=0;g.globalAlpha=1;g.drawImage(vig,0,0,W,H);
+  if(worldA<1){g.globalAlpha=1-worldA;g.fillStyle='#04061a';g.fillRect(0,0,W,H)}
+ }
+ drawVortex(dt);
+ if(sparks.length){sparks=sparks.filter(s=>(s.l-=dt)>0);g.lineCap='round';for(const s of sparks){s.x+=s.vx*dt;s.y+=s.vy*dt;s.vx*=.97;s.vy=s.vy*.97+40*dt;s.a+=s.va*dt;
+  g.globalAlpha=clamp(s.l*1.4);g.strokeStyle=s.c;g.lineWidth=1.3;g.beginPath();g.moveTo(s.x-Math.cos(s.a)*s.r,s.y-Math.sin(s.a)*s.r);g.quadraticCurveTo(s.x+Math.sin(s.a)*s.r*.7,s.y-Math.cos(s.a)*s.r*.7,s.x+Math.cos(s.a)*s.r,s.y+Math.sin(s.a)*s.r);g.stroke()}}
+ g.globalCompositeOperation='source-over';g.globalAlpha=1;
+}
+function drawHoopsBack(){}
+
+/* ---------------- deck & thread ---------------- */
+const deck=$('#deck'),stage=$('#stage'),slides=[...document.querySelectorAll('.slide')];
+let si=0,sS=1,sX=0,sY=0,tRev=0,tShowAt=Infinity,tDrag=false,tDown=null,E={x:1316,y:866},clipR=0;
+const A={x:604,y:518};
+function fitStage(){sS=Math.min(W/1600,H/900);sX=(W-1600*sS)/2;sY=(H-900*sS)/2;stage.style.transform=`translate(${sX}px,${sY}px) scale(${sS})`}
+const LAST=slides.length-1;
+function fitTitles(){slides.forEach(sl=>{const h=sl.querySelector('h1,h2');if(!h)return;const was=sl.style.display;sl.style.display='block';h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&f>28){f-=1;h.style.fontSize=f+'px'}sl.style.display=was})}
+fitTitles();if(document.fonts)document.fonts.ready.then(fitTitles);
+function showSlide(i){si=clamp(i,0,LAST);slides.forEach((s,k)=>s.classList.toggle('on',k===si));if(si===LAST){tShowAt=T+1.3}else{tShowAt=Infinity;tRev=0}}
+const tEls=['tGlow','tCore','tShine','tFray','tHit'].map(id=>document.getElementById(id));
+function threadTick(dt){
+ if(T>tShowAt)tRev=Math.min(1,tRev+dt/1.8);
+ let tx,ty;const pulling=mode==='trans';const tp=T-pullT0;
+ if(pulling){const k=ease(tp/.5);tx=lerp(A.x+100,A.x+260,k);ty=lerp(A.y+140,A.y+380,k)}
+ else if(tDrag&&tDown){tx=tDown.x;ty=tDown.y}
+ else{tx=A.x+42+Math.sin(T*1.1)*9+Math.sin(T*2.7)*3;ty=A.y+160+Math.cos(T*1.3)*5}
+ const kk=1-Math.exp(-dt*(tDrag?30:pulling?20:6));E.x+=(tx-E.x)*kk;E.y+=(ty-E.y)*kk;
+ const len=Math.hypot(E.x-A.x,E.y-A.y),sag=clamp(1-len/360)*70*(pulling?0:1);
+ const C={x:(A.x+E.x)/2-18+Math.sin(T*1.6)*6,y:(A.y+E.y)/2+sag};
+ const d=`M${A.x},${A.y} Q${C.x.toFixed(1)},${C.y.toFixed(1)} ${E.x.toFixed(1)},${E.y.toFixed(1)}`;
+ tEls.forEach((el,i)=>i!==3&&el.setAttribute('d',d));
+ const ang=Math.atan2(E.y-C.y,E.x-C.x);const fr=[-.5,.15,.6].map((o,i)=>{const L2=10+i*4;return`M${E.x.toFixed(1)},${E.y.toFixed(1)} l${(Math.cos(ang+o)*L2).toFixed(1)},${(Math.sin(ang+o)*L2).toFixed(1)}`}).join(' ');
+ tEls[3].setAttribute('d',fr);
+ const rv=ease(tRev);$('#tGroup').setAttribute('opacity',rv>0?1:0);
+ tEls[0].setAttribute('stroke-dasharray',`${rv} 1`);tEls[1].setAttribute('stroke-dasharray',`${rv} 1`);
+ tEls[2].setAttribute('opacity',rv);tEls[2].setAttribute('stroke-dashoffset',(-T*28).toFixed(1));tEls[3].setAttribute('opacity',rv>.98?.85:0);
+ const sp=$('#tSpark');sp.setAttribute('cx',E.x);sp.setAttribute('cy',E.y);sp.setAttribute('r',(5+3*Math.sin(T*4))*(rv>.98?1:0)+(pulling?10:0));
+ tEls[0].setAttribute('opacity',pulling?1:.45+.15*Math.sin(T*2.2));
+ tEls[4].style.pointerEvents=rv>.4&&!pulling?'stroke':'none';
+}
+function toStage(e){return{x:(e.clientX-sX)/sS,y:(e.clientY-sY)/sS}}
+tEls[4].addEventListener('pointerdown',e=>{e.stopPropagation();tDrag=true;tDown=toStage(e);tDown.sx=e.clientX;tDown.sy=e.clientY;tEls[4].setPointerCapture(e.pointerId);tEls[4].classList.add('grab');audioInit()});
+tEls[4].addEventListener('pointermove',e=>{if(!tDrag)return;const p=toStage(e);tDown.x=p.x;tDown.y=p.y;if(Math.hypot(E.x-A.x,E.y-A.y)>420)finishDrag(true)});
+tEls[4].addEventListener('pointerup',e=>finishDrag(Math.hypot(e.clientX-tDown.sx,e.clientY-tDown.sy)<8||Math.hypot(E.x-A.x,E.y-A.y)>300));
+tEls[4].addEventListener('click',e=>e.stopPropagation());
+function finishDrag(go){if(!tDrag)return;tDrag=false;tEls[4].classList.remove('grab');if(go)pull()}
+deck.addEventListener('click',e=>{if(e.target.closest('a'))return;audioInit();if(si<LAST)showSlide(si+1);else if(tRev>.3)pull()});
+
+function pull(){if(mode!=='deck')return;audioInit();whoosh();mode='trans';pullT0=T;tRev=1;
+ Object.assign(cam,{yaw:CH[0].cam.yaw-.9,pitch:.75,dist:3800,ty:400});drift=0;uYaw=uPitch=0;uZoom=1;ch=0;wstep=0;applyState();
+ Object.keys(S).forEach(k=>S[k]=0)}
+function transTick(){const tp=T-pullT0;const ax=sX+A.x*sS,ay=sY+A.y*sS;
+ const R0=Math.hypot(W,H)*1.05;const k=ease((tp-.35)/1.15);clipR=R0*(1-k);
+ if(tp<1.6){deck.style.clipPath=`circle(${clipR.toFixed(1)}px at ${ax.toFixed(1)}px ${ay.toFixed(1)}px)`;deck.style.display='';
+  if(tp>.35&&clipR>4){for(let i=0;i<(RM?3:18);i++){const a=rand()*TAU,r=clipR*(.98+rand()*.05);sparks.push({x:ax+Math.cos(a)*r,y:ay+Math.sin(a)*r,vx:-Math.cos(a)*(50+rand()*140)+Math.sin(a)*90,vy:-Math.sin(a)*(50+rand()*140)-Math.cos(a)*90,l:.6+rand()*.8,r:4+rand()*9,a:rand()*TAU,va:(rand()-.5)*8,c:PAL[Math.floor(rand()*PAL.length)]})}}}
+ else if(deck.style.display!=='none'){deck.style.display='none'}
+ warpA=clamp((tp-.7)/.5)*(1-clamp((tp-2.5)/.7));warpV=tp<2.3?lerp(.2,1.6,ease((tp-.7)/1.2)):lerp(1.6,.05,ease((tp-2.3)/.9));
+ const wc=ease((tp-.9)/1.3);warpC.x=lerp(ax,W/2,wc);warpC.y=lerp(ay,H*.42,wc);
+ $('#flash').style.opacity=clamp(1-Math.abs(tp-2.45)/.35)*.7;
+ worldA=ease((tp-2.25)/1.5);
+ if(tp>3.1&&!$('#hud').classList.contains('on')){$('#hud').classList.add('on');renderNarr();pluck(660)}
+ if(tp>4.4){mode='world'}
+}
+function backToDeck(){mode='deck';deck.style.display='';deck.style.clipPath='none';$('#hud').classList.remove('on');closeInfo();$('#log').classList.remove('on');worldA=0;warpA=0;sparks=[];showSlide(LAST);tRev=1;tShowAt=0}
+
+/* ---------------- panels ---------------- */
+const rail=$('#rail');
+rail.innerHTML=CH.map((c,i)=>`<button data-i="${i}"><b>${i+1}</b><span>${c.name}</span></button>`).join('');
+rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b){setChapter(+b.dataset.i);pluck(880)}});
+$('#ucTabs').innerHTML=UC.map((u,i)=>`<button data-u="${i}">${u.who}</button>`).join('');
+$('#ucTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setUC(+b.dataset.u,0);pluck(880)}});
+$('#ucBody').addEventListener('click',e=>{const cb=e.target.closest('button[data-copy]');if(cb){const t=cb.dataset.copy==='all'?wholeChat(uc):cb.dataset.copy==='json'?JSON.stringify(JSONS[uc][ust].o,null,2):SNIP[uc][ust];const done=()=>{cb.textContent='Copied ✓';setTimeout(()=>cb.textContent=cb.dataset.copy==='all'?'Copy whole chat':'Copy',1600)};try{navigator.clipboard.writeText(t).then(done,()=>selPre(cb))}catch(err){selPre(cb)}return}const li=e.target.closest('li[data-s]');if(li){setUC(uc,+li.dataset.s);pluck(988)}});
+$('#nBody').addEventListener('click',e=>{const b=e.target.closest('button[data-u]');if(b){setUC(+b.dataset.u,0);pluck(880)}});
+function selPre(cb){const pre=cb.closest('.try').querySelector('pre');const r=document.createRange();r.selectNodeContents(pre);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);cb.textContent='Selected · press Ctrl/⌘+C'}
+function setUC(i,k){uc=i;ust=k;probeT0=T;renderNarr();renderUC()}
+function renderUC(){const lg=$('#log');$('#hud').classList.toggle('ucon',uc>=0&&!!CH[ch].uc);if(uc<0||!CH[ch].uc){lg.classList.remove('on');return}const U=UC[uc],st=U.steps[ust];
+ lg.style.setProperty('--uc',U.col);[...$('#ucTabs').children].forEach((b,i)=>b.classList.toggle('on',i===uc));
+ $('#ucBody').innerHTML=`<p class="story"><b>As a</b> ${U.who.toLowerCase()},<br><b>I want</b> to ${U.action},<br><b>so I can</b> ${U.value}.</p><ol class="ucs">${U.steps.map((x,k)=>`<li data-s="${k}" class="${k===ust?'on':k<ust?'done':''}">${x.h}</li>`).join('')}</ol><div class="try"><div class="tryh"><span>Try it in Claude · message ${ust+1}</span><button data-copy="step">Copy</button></div><pre class="snip">${esc(SNIP[uc][ust])}</pre></div>${JSONS[uc][ust]?`<div class="try js"><div class="tryh"><span>Sample JSON · ${esc(JSONS[uc][ust].t)}</span><button data-copy="json">Copy</button></div><pre class="snip">${jhl(JSONS[uc][ust].o)}</pre></div>`:''}${st.x?`<div class="xr">${st.x}</div>`:''}${ust===U.steps.length-1?`<div class="try whole"><div class="tryh"><span>The whole chat · ${U.steps.length} messages</span><button data-copy="all">Copy whole chat</button></div><pre class="snip">${esc(wholeChat(uc))}</pre></div>`:`<p class="tnote">Sample data · real EDUcore tools and real standard field names. The whole chat appears on the last step.</p>`}`;
+ closeInfo();lg.classList.add('on')}
+function applyState(){const c=CH[ch];const s={gaps:0,helix:0,threads:0,clocks:0,genome:0,probe:0,forge:0,grades:0,beacon:0,...c.s};
+ if(c.steps){s.forge=1;s.threads=wstep>=1?1:0;s.grades=wstep>=2?1:0;s.beacon=wstep>=3?1:0}
+ if(ch>3){s.threads=1;s.beacon=1}Object.assign(ST,s)}
+function setChapter(i,step=0){ch=clamp(i,0,CH.length-1);wstep=step;drift=0;uYaw=0;uPitch=0;uZoom=1;uc=-1;ust=0;applyState();renderNarr();renderUC()}
+function renderNarr(){const c=CH[ch];$('#nCode').textContent=`Chapter ${ch+1} of ${CH.length} · ${c.name}`;$('#nTitle').textContent=c.title;
+ let h='';if(c.uc){if(uc<0){h=`<p>EDUcore’s part in each is the metadata: which fields CASE, CTDL, CLR and CEDS use, and how they map. AI or another system does the content work on top. Choose where to start, or press 1, 2 or 3.</p><div class="choose">${UC.map((u,i)=>`<button data-u="${i}" style="--k:${u.col}"><b>${u.who}</b>I want to ${u.action}.<small>${u.steps.length} steps</small></button>`).join('')}</div>`}
+  else{const U=UC[uc],st=U.steps[ust];$('#nCode').textContent=`Use case ${uc+1} of 3 · ${U.who} · step ${ust+1} of ${U.steps.length}`;$('#nTitle').textContent=st.h;h=`<p>${st.t}</p>`}}
+ else if(c.steps){h=`<div class="steps">${c.steps.map((s,k)=>`<span class="${k===wstep?'on':k<wstep?'done':''}">${k+1} · ${s[0]}</span>`).join('')}</div><p>${c.steps[wstep][1]}</p>`}else h=`<p>${c.text}</p>`;
+ if(c.cta)h+=`<div class="cta"><a href="https://educore.org" target="_blank" rel="noopener">Data Model Explorer · educore.org</a><a href="https://educore.dev/explore/access-guide" target="_blank" rel="noopener">Live MCP · educore.dev</a><a href="https://github.com/educoreproject" target="_blank" rel="noopener">github.com/educoreproject</a></div>`;
+ $('#nBody').innerHTML=h;const n=$('#narr');n.classList.remove('in');void n.offsetWidth;n.classList.add('in');
+ [...rail.children].forEach((b,k)=>b.classList.toggle('on',k===ch))}
+function next(){if(mode!=='world')return;const c=CH[ch];
+ if(c.uc){if(uc<0)setUC(0,0);else if(ust<UC[uc].steps.length-1)setUC(uc,ust+1);else if(uc<UC.length-1)setUC(uc+1,0);else setChapter(ch+1);pluck(784);return}
+ if(c.steps&&wstep<c.steps.length-1){wstep++;applyState();renderNarr()}else if(ch<CH.length-1)setChapter(ch+1);pluck(784)}
+function prev(){if(mode!=='world')return;const c=CH[ch];
+ if(c.uc&&uc>=0){if(ust>0)setUC(uc,ust-1);else if(uc>0)setUC(uc-1,UC[uc-1].steps.length-1);else{uc=-1;renderNarr();renderUC()}pluck(523);return}
+ if(c.steps&&wstep>0){wstep--;applyState();renderNarr()}else if(ch>0){const p=CH[ch-1];setChapter(ch-1,p.steps?p.steps.length-1:0)}pluck(523)}
+$('#bNext').onclick=next;$('#bPrev').onclick=prev;$('#bDeck').onclick=backToDeck;
+$('#bSnd').onclick=()=>{muted=!muted;$('#bSnd').textContent=muted?'Sound off':'Sound on';if(master)master.gain.setTargetAtTime(muted?0:.6,AC.currentTime,.2)};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function openInfo(o){sel=o.I||null;const info=$('#info');info.style.setProperty('--hc',o.hue);
+ info.innerHTML=`<header><span>${esc(o.name)}</span><button aria-label="Close">Close</button></header><div class="sub">${esc(o.sub)}</div><p>${esc(o.desc)}</p><dl>${o.rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`;
+ info.querySelector('button').onclick=closeInfo;$('#log').classList.remove('on');info.classList.add('on');pluck(988)}
+function closeInfo(){sel=null;$('#info').classList.remove('on');if(CH[ch]&&CH[ch].uc&&uc>=0&&mode==='world')$('#log').classList.add('on')}
+const INFO_H={name:'EDUcore spine',sub:'CEDS + CTDL · RDF/RDA',hue:'#7fc8ff',desc:'The universal linked-data spine. Independent standards are stitched together at the seams instead of being forced to converge.',rows:[['CEDS','Describes the record · 117,839 cards · annual releases (v14)'],['CTDL','Describes the offering · 13,996 cards · dated releases'],['Mappings','SSSOM with provenance, stored in Neo4j'],['Access','Versioned API and MCP endpoints']]};
+const INFO_G={name:'CSGA',sub:'Skills genome',hue:'#f2c14e',desc:'CSGA defines meaning for skills, competencies and credentials. EDUcore carries that meaning across PK20W+ systems through the spine.',rows:[['Role','Defines meaning'],['Connected by','EDUcore translation layer'],['Reaches','Every federated standard, via graded mappings']]};
+function pick(x,y){let best=null,bd=1e9;
+ for(const I of ISL){const c=I.sc;if(!c)continue;const r=I.r*1.1*c.s+18,d=Math.hypot(x-c.x,y-c.y);if(d<r&&c.z<bd){bd=c.z;best={k:'i',I}}}
+ if(best)return best;
+ if(S.genome>.5){const c=P(0,520,0);if(c&&Math.hypot((x-c.x)/(280*c.s),(y-c.y)/(260*c.s))<1)return{k:'g'}}
+ if(S.helix>.5){const a=P(0,NTIP,0),b=P(0,NTOP,0);if(a&&b&&Math.abs(x-a.x)<90*a.s+12&&y<a.y+30&&y>b.y-30)return{k:'h'}}
+ return null}
+let mx=-1,my=-1;
+function hoverCheck(){if(mode!=='world'||mx<0){hover=null;return}const p=pick(mx,my);hover=p&&p.k==='i'?p.I:null;cv.style.cursor=p?'pointer':(dragW?'grabbing':'grab')}
+cv.addEventListener('pointerdown',e=>{if(mode!=='world')return;dragW={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!dragW)return;const dx=e.clientX-dragW.x,dy=e.clientY-dragW.y;dragW.x=e.clientX;dragW.y=e.clientY;uYaw-=dx*.005;uPitch=clamp(uPitch+dy*.004,-.5-CH[ch].cam.pitch,1.25-CH[ch].cam.pitch)});
+cv.addEventListener('pointerup',e=>{if(!dragW)return;const moved=Math.hypot(e.clientX-dragW.sx,e.clientY-dragW.sy);dragW=null;if(moved<6){const p=pick(e.clientX,e.clientY);if(!p)closeInfo();else if(p.k==='i')openInfo({name:p.I.name,sub:p.I.sub,hue:p.I.hue,desc:p.I.desc,I:p.I,rows:[['Native classes',p.I.classes.join(', ')+' (sample)'],['Spine mapping','skos:'+p.I.g+' via SSSOM (illustrative)'],['Access','EDUcore API · MCP']]});else openInfo(p.k==='h'?INFO_H:INFO_G)}});
+cv.addEventListener('pointerleave',()=>{mx=-1});
+cv.addEventListener('wheel',e=>{if(mode!=='world')return;e.preventDefault();uZoom=clamp(uZoom*Math.exp(e.deltaY*.001),.45,2.2)},{passive:false});
+addEventListener('keydown',e=>{const k=e.key;
+ if(mode==='deck'){if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();audioInit();if(si<LAST)showSlide(si+1);else pull()}else if(['ArrowLeft','PageUp'].includes(k)){showSlide(si-1)}return}
+ if(mode!=='world')return;
+ if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();next()}else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();prev()}
+ else if(CH[ch].uc&&['1','2','3'].includes(k)){setUC(+k-1,0);pluck(880)}else if(k==='Escape')closeInfo();else if(k==='h'||k==='H'){hudHidden=!hudHidden;$('#hud').classList.toggle('hide',hudHidden)}
+ else if(k==='s'||k==='S')$('#bSnd').click();else if(k==='b'||k==='B')backToDeck()});
+
+/* ---------------- sound ---------------- */
+let AC=null,master=null,muted=false;
+function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:.6;master.connect(AC.destination)}catch(e){AC=null}}
+function pad(){if(!AC)return;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=900;const gn=AC.createGain();gn.gain.value=0;gn.gain.linearRampToValueAtTime(.05,AC.currentTime+6);
+ [130.8,196,261.6,329.6,392].forEach((fr,i)=>{const o=AC.createOscillator();o.type='sine';o.frequency.value=fr;o.detune.value=(i-2)*4;const og=AC.createGain();og.gain.value=i>2?.4:1;o.connect(og);og.connect(f);o.start()});
+ const lfo=AC.createOscillator();lfo.frequency.value=.05;const lg=AC.createGain();lg.gain.value=300;lfo.connect(lg);lg.connect(f.frequency);lfo.start();f.connect(gn);gn.connect(master)}
+function whoosh(){if(!AC)return;try{const n=AC.currentTime,len=AC.sampleRate*4,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+ const s=AC.createBufferSource();s.buffer=buf;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.Q.value=3;bp.frequency.setValueAtTime(600,n);bp.frequency.exponentialRampToValueAtTime(4200,n+.5);bp.frequency.exponentialRampToValueAtTime(300,n+3.6);
+ const gn=AC.createGain();gn.gain.setValueAtTime(0,n);gn.gain.linearRampToValueAtTime(.25,n+.25);gn.gain.linearRampToValueAtTime(.12,n+1.6);gn.gain.linearRampToValueAtTime(0,n+3.8);s.connect(bp);bp.connect(gn);gn.connect(master);s.start(n);s.stop(n+4);
+ [523,659,784,1047,1319].forEach((fr,i)=>setTimeout(()=>pluck(fr,.05),2300+i*110));
+ setTimeout(pad,2600)}catch(e){}}
+function pluck(fr,vol=.06){if(!AC||muted)return;try{const n=AC.currentTime,o=AC.createOscillator(),o2=AC.createOscillator(),gn=AC.createGain();o.type='triangle';o.frequency.value=fr;o2.type='sine';o2.frequency.value=fr*2.01;gn.gain.setValueAtTime(.0001,n);gn.gain.exponentialRampToValueAtTime(vol,n+.006);gn.gain.exponentialRampToValueAtTime(.0001,n+.7);o.connect(gn);o2.connect(gn);gn.connect(master);o.start(n);o2.start(n);o.stop(n+.75);o2.stop(n+.75)}catch(e){}}
+
+/* ---------------- loop ---------------- */
+function camTick(dt){const c=CH[ch].cam;const k=1-Math.exp(-dt*(dragW?7:mode==='trans'?.75:1.05));if(!RM&&!CH[ch].still)drift+=dt*.02;
+ cam.yaw+=(c.yaw+drift+uYaw-cam.yaw)*k;cam.pitch+=(clamp(c.pitch+uPitch,-.5,1.25)-cam.pitch)*k;cam.dist+=(c.dist*uZoom-cam.dist)*k;cam.ty+=(c.ty-cam.ty)*k}
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
+ try{
+  if(mode==='deck'||(mode==='trans'&&T-pullT0<1.6))threadTick(dt);
+  if(mode==='trans')transTick();
+  if(mode!=='deck'){const kk=1-Math.exp(-dt*(RM?6:1.6));for(const key in ST)S[key]+=(ST[key]-S[key])*kk;camTick(dt);render(dt)}
+ }catch(err){console.error(err)}
+ requestAnimationFrame(frame)}
+addEventListener('resize',resize);resize();showSlide(0);setChapter(0);requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
