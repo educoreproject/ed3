@@ -25,5 +25,8 @@ Ed3 meets weekly on **Thursdays at 2:00 PM ET / 11:00 AM PT**.
 
 ## In this repository
 
+Sessions are organized in folders named `YYYY-MM-DD_topic`.
+
+- [`2026-10-29_learning-to-work-live/`](2026-10-29_learning-to-work-live/): *What this room knows about learning and work*, a live Minard-style visualization of audience responses ([live](https://educoreproject.github.io/ed3/2026-10-29_learning-to-work-live/))
 - [`index.html`](index.html): AMA about EDUcore
 - [`EDUcore × CSGA_ The Thread.html`](EDUcore%20%C3%97%20CSGA_%20The%20Thread.html): EDUcore × CSGA: The Thread, an interactive presentation
